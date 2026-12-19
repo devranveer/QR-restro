@@ -1,9 +1,11 @@
 
 import uuid
+from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (
     Boolean,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Numeric,
@@ -18,6 +20,13 @@ from app.database.base import Base
 
 class MenuItem(Base):
     __tablename__ = "menu_items"
+
+    __table_args__ = (
+        CheckConstraint(
+            "price >= 0",
+            name="ck_menu_item_price_non_negative"
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
@@ -59,22 +68,24 @@ class MenuItem(Base):
     is_veg: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
+        server_default="true",
         nullable=False
     )
 
     is_available: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
+        server_default="true",
         nullable=False
     )
 
-    created_at: Mapped[DateTime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
     )
 
-    updated_at: Mapped[DateTime] = mapped_column(
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),

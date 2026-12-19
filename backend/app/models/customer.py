@@ -1,7 +1,14 @@
 
 import uuid
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -10,6 +17,18 @@ from app.database.base import Base
 class Customer(Base):
     __tablename__ = "customers"
 
+    __table_args__ = (
+        UniqueConstraint(
+            "restaurant_id",
+            "phone",
+            name="uq_customer_restaurant_phone"
+        ),
+        CheckConstraint(
+            "phone ~ '^\\+91[0-9]{10}$'",
+            name="ck_customer_indian_phone"
+        ),
+    )
+
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
         default=uuid.uuid4
@@ -17,8 +36,7 @@ class Customer(Base):
 
     restaurant_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("restaurants.id"),
-        nullable=False,
-        index=True
+        nullable=False
     )
 
     name: Mapped[str] = mapped_column(
@@ -26,8 +44,9 @@ class Customer(Base):
         nullable=False
     )
 
+    # Stored format: +91XXXXXXXXXX
     phone: Mapped[str] = mapped_column(
-        String(15),
+        String(13),
         nullable=False
     )
 

@@ -1,7 +1,16 @@
 
 import uuid
 
-from sqlalchemy import Boolean, ForeignKey, Integer, String
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -9,6 +18,19 @@ from app.database.base import Base
 
 class MenuCategory(Base):
     __tablename__ = "menu_categories"
+
+    __table_args__ = (
+        CheckConstraint(
+            "parent_id IS NULL OR parent_id != id",
+            name="ck_category_not_own_parent"
+        ),
+        UniqueConstraint(
+            "restaurant_id",
+            "parent_id",
+            "name",
+            name="uq_category_restaurant_parent_name"
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
@@ -42,11 +64,26 @@ class MenuCategory(Base):
     display_order: Mapped[int] = mapped_column(
         Integer,
         default=0,
+        server_default="0",
         nullable=False
     )
 
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True,
+        server_default="true",
+        nullable=False
+    )
+
+    created_at: Mapped[DateTime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    updated_at: Mapped[DateTime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
         nullable=False
     )

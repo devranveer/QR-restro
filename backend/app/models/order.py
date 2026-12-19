@@ -1,8 +1,10 @@
 
 import uuid
+from datetime import date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (
+    CheckConstraint,
     Date,
     DateTime,
     ForeignKey,
@@ -32,6 +34,26 @@ class Order(Base):
             "idempotency_key",
             name="uq_order_idempotency"
         ),
+        CheckConstraint(
+            "order_no > 0",
+            name="ck_order_number_positive"
+        ),
+        CheckConstraint(
+            "customer_phone ~ '^\\+91[0-9]{10}$'",
+            name="ck_order_indian_phone"
+        ),
+        CheckConstraint(
+            "subtotal >= 0",
+            name="ck_order_subtotal_non_negative"
+        ),
+        CheckConstraint(
+            "gst_amount >= 0",
+            name="ck_order_gst_non_negative"
+        ),
+        CheckConstraint(
+            "total_amount >= 0",
+            name="ck_order_total_non_negative"
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -56,7 +78,8 @@ class Order(Base):
         nullable=False
     )
 
-    order_date: Mapped[Date] = mapped_column(
+    # Date based on Asia/Kolkata timezone
+    order_date: Mapped[date] = mapped_column(
         Date,
         nullable=False
     )
@@ -65,8 +88,7 @@ class Order(Base):
     public_token: Mapped[str] = mapped_column(
         String(128),
         unique=True,
-        nullable=False,
-        index=True
+        nullable=False
     )
 
     # Prevent duplicate orders from repeated requests
@@ -80,20 +102,24 @@ class Order(Base):
         nullable=False
     )
 
+    # Stored format: +91XXXXXXXXXX
+    # Frontend input: exactly 10 digits
     customer_phone: Mapped[str] = mapped_column(
-        String(15),
+        String(13),
         nullable=False
     )
 
     status: Mapped[str] = mapped_column(
         String(30),
         default="NEW",
+        server_default="NEW",
         nullable=False
     )
 
     payment_status: Mapped[str] = mapped_column(
         String(30),
         default="PENDING",
+        server_default="PENDING",
         nullable=False
     )
 
@@ -110,6 +136,7 @@ class Order(Base):
     gst_amount: Mapped[Decimal] = mapped_column(
         Numeric(12, 2),
         default=Decimal("0.00"),
+        server_default="0.00",
         nullable=False
     )
 
@@ -118,13 +145,13 @@ class Order(Base):
         nullable=False
     )
 
-    created_at: Mapped[DateTime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
     )
 
-    updated_at: Mapped[DateTime] = mapped_column(
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),

@@ -8,11 +8,12 @@ from alembic import context
 
 from app.database.base import Base
 from app.core.config import settings
+import app.models  # Register all 13 models
 
 
 config = context.config
 
-# Use the database URL from backend/.env
+# Load database URL from backend/.env
 config.set_main_option(
     "sqlalchemy.url",
     settings.DATABASE_URL.replace("%", "%%")
@@ -22,7 +23,7 @@ config.set_main_option(
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# SQLAlchemy metadata for migration detection
+# Metadata for Alembic migration detection
 target_metadata = Base.metadata
 
 

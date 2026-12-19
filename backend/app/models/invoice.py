@@ -4,6 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from sqlalchemy import (
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Numeric,
@@ -29,6 +30,22 @@ class Invoice(Base):
             "order_id",
             name="uq_invoice_order"
         ),
+        CheckConstraint(
+            "subtotal >= 0",
+            name="ck_invoice_subtotal_non_negative"
+        ),
+        CheckConstraint(
+            "gst_amount >= 0",
+            name="ck_invoice_gst_non_negative"
+        ),
+        CheckConstraint(
+            "total_amount >= 0",
+            name="ck_invoice_total_non_negative"
+        ),
+        CheckConstraint(
+            "financial_year ~ '^[0-9]{4}-[0-9]{4}$'",
+            name="ck_invoice_financial_year_format"
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -52,6 +69,7 @@ class Invoice(Base):
         nullable=False
     )
 
+    # Example: 2026-2027 (April to March)
     financial_year: Mapped[str] = mapped_column(
         String(9),
         nullable=False
@@ -73,6 +91,12 @@ class Invoice(Base):
     )
 
     issued_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
