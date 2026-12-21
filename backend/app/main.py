@@ -4,6 +4,8 @@ from sqlalchemy import text
 
 from app.database.connection import engine
 from app.routers.setup import router as setup_router
+from app.routers.auth import router as auth_router
+from app.routers.admin.category import router as category_router
 
 
 app = FastAPI(
@@ -12,8 +14,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 # Register API routers
 app.include_router(setup_router)
+app.include_router(auth_router)
+app.include_router(category_router)
 
 
 @app.get("/")
@@ -26,7 +31,9 @@ def home():
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy"
+    }
 
 
 @app.get("/health/database")

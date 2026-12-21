@@ -26,51 +26,48 @@ def validate_parent(
     parent_id: UUID | None,
     category_id: UUID | None = None,
 ) -> None:
-    """Validate parent ownership and prevent circular relationships."""
 
     if parent_id is None:
         return
 
-    current_parent = db.scalar(
+    parent = db.scalar(
         select(MenuCategory).where(
             MenuCategory.id == parent_id,
             MenuCategory.restaurant_id == restaurant_id,
-            MenuCategory.is_active.is_(True),
         )
     )
 
-    if current_parent is None:
-        raise InvalidCategoryParentError(
-            "Parent category does not exist, is inactive, or belongs to another restaurant."
-        )
+    if parent is None:
+        raise InvalidCategoryParentError("Parent category not found.")
 
-    # Walk up the parent chain to detect circular relationships.
     visited = set()
+    current = parent
 
-    while current_parent is not None:
-        if current_parent.id == category_id:
+    while current is not None:
+
+        if category_id is not None and current.id == category_id:
             raise InvalidCategoryParentError(
-                "Circular category relationships are not allowed."
+                "A category cannot be its own parent or descendant."
             )
 
-        if current_parent.id in visited:
+        if current.id in visited:
             raise InvalidCategoryParentError(
-                "Existing circular category relationship detected."
+                "Invalid circular category hierarchy."
             )
 
-        visited.add(current_parent.id)
+        visited.add(current.id)
 
-        if current_parent.parent_id is None:
+        if current.parent_id is None:
             break
 
-        current_parent = db.scalar(
+        current = db.scalar(
             select(MenuCategory).where(
-                MenuCategory.id == current_parent.parent_id,
+                MenuCategory.id == current.parent_id,
                 MenuCategory.restaurant_id == restaurant_id,
             )
         )
 
-        if current_parent is None:
+        if current is None:
             raise InvalidCategoryParentError(
                 "Invalid parent category hierarchy."
             )
@@ -83,7 +80,6 @@ def check_duplicate_name(
     parent_id: UUID | None,
     exclude_id: UUID | None = None,
 ) -> None:
-    """Check duplicate names under the same parent."""
 
     query = select(MenuCategory.id).where(
         MenuCategory.restaurant_id == restaurant_id,
@@ -125,9 +121,9 @@ def create_category(
 
     category = MenuCategory(
         restaurant_id=restaurant_id,
-        parent_id=data.parent_id,
         name=data.name,
         description=data.description,
+        parent_id=data.parent_id,
         display_order=data.display_order,
     )
 
@@ -155,6 +151,10 @@ def update_category(
         raise CategoryNotFoundError("Category not found.")
 
     updates = data.model_dump(exclude_unset=True)
+
+    for field in ("name", "display_order", "is_active"):
+        if field in updates and updates[field] is None:
+            raise ValueError(f"{field} cannot be null.")
 
     if not updates:
         return category
