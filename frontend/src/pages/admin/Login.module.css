@@ -1,0 +1,169 @@
+.loginPage {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #faf8f2;
+    color: #29251f;
+}
+
+/* Left branding panel */
+.brandPanel {
+    background: #293b2b;
+    color: #faf8f2;
+    padding: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brandName {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.brandMessage {
+    max-width: 550px;
+}
+
+.brandMessage h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 4.5vw, 66px);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.brandMessage p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e2e6dc;
+}
+
+.brandFooter {
+    font-size: 13px;
+    color: #d5ddcf;
+}
+
+/* Right login panel */
+.formPanel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.loginForm {
+    width: 100%;
+    max-width: 410px;
+}
+
+.loginForm h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #77736c;
+    font-size: 14px;
+    margin-bottom: 36px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    height: 54px;
+    padding: 0 15px;
+    border: 1px solid #c9c5bb;
+    border-radius: 8px;
+    background: #fff;
+    color: #29251f;
+    font-size: 15px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #293b2b;
+    box-shadow: 0 0 0 3px rgba(41, 59, 43, 0.1);
+}
+
+.passwordWrapper {
+    position: relative;
+}
+
+.passwordWrapper input {
+    padding-right: 65px;
+}
+
+.showPassword {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #52644f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.signInButton {
+    width: 100%;
+    height: 54px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #293b2b;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.signInButton:hover {
+    background: #3b543d;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .loginPage {
+        grid-template-columns: 1fr;
+    }
+
+    .brandPanel {
+        min-height: 260px;
+        padding: 30px;
+    }
+
+    .brandMessage {
+        margin-top: 45px;
+    }
+
+    .brandMessage h1 {
+        font-size: 36px;
+    }
+
+    .brandFooter {
+        display: none;
+    }
+
+    .formPanel {
+        padding: 55px 25px;
+    }
+
+    .loginForm h2 {
+        font-size: 32px;
+    }
+}
