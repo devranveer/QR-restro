@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/admin/Login'
 import ProtectedRoute from './routes'
+import AdminDashboard from './pages/admin/AdminDashboard'
 
 // Main application routing configuration.
 function App() {
@@ -16,7 +17,7 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                     <Route
                         path="/admin"
-                        element={<div>Admin Dashboard coming soon...</div>}
+                        element={<AdminDashboard />}
                     />
                 </Route>
 
