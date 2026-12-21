@@ -6,6 +6,9 @@ from app.database.connection import engine
 from app.routers.setup import router as setup_router
 from app.routers.auth import router as auth_router
 from app.routers.admin.category import router as category_router
+from app.routers.admin.menu_item import router as menu_item_router
+from app.routers.public.menu import router as public_menu_router
+from app.routers.admin.table import router as table_router
 
 
 app = FastAPI(
@@ -19,6 +22,10 @@ app = FastAPI(
 app.include_router(setup_router)
 app.include_router(auth_router)
 app.include_router(category_router)
+app.include_router(menu_item_router)
+app.include_router(public_menu_router)
+app.include_router(table_router)
+
 
 
 @app.get("/")
