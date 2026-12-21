@@ -2,7 +2,13 @@
 import uuid
 from decimal import Decimal
 
-from sqlalchemy import ForeignKey, Integer, Numeric, String
+from sqlalchemy import (
+    CheckConstraint,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
@@ -10,6 +16,21 @@ from app.database.base import Base
 
 class OrderItem(Base):
     __tablename__ = "order_items"
+
+    __table_args__ = (
+        CheckConstraint(
+            "quantity > 0",
+            name="ck_order_item_quantity_positive"
+        ),
+        CheckConstraint(
+            "unit_price >= 0",
+            name="ck_order_item_unit_price_non_negative"
+        ),
+        CheckConstraint(
+            "total_price >= 0",
+            name="ck_order_item_total_price_non_negative"
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
@@ -27,13 +48,13 @@ class OrderItem(Base):
         nullable=False
     )
 
-    # Save item name and price at the time of ordering.
-    # Later menu changes must not change old receipts.
+    # Snapshot: preserve the name at ordering time.
     item_name: Mapped[str] = mapped_column(
         String(150),
         nullable=False
     )
 
+    # Snapshot: preserve the price at ordering time.
     unit_price: Mapped[Decimal] = mapped_column(
         Numeric(10, 2),
         nullable=False

@@ -1,15 +1,17 @@
 
 import uuid
+from datetime import datetime
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
-    UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -24,11 +26,20 @@ class MenuCategory(Base):
             "parent_id IS NULL OR parent_id != id",
             name="ck_category_not_own_parent"
         ),
-        UniqueConstraint(
+        Index(
+            "uq_category_root_name",
+            "restaurant_id",
+            "name",
+            unique=True,
+            postgresql_where=text("parent_id IS NULL"),
+        ),
+        Index(
+            "uq_category_child_name",
             "restaurant_id",
             "parent_id",
             "name",
-            name="uq_category_restaurant_parent_name"
+            unique=True,
+            postgresql_where=text("parent_id IS NOT NULL"),
         ),
     )
 
@@ -75,13 +86,13 @@ class MenuCategory(Base):
         nullable=False
     )
 
-    created_at: Mapped[DateTime] = mapped_column(
+    created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
     )
 
-    updated_at: Mapped[DateTime] = mapped_column(
+    updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),

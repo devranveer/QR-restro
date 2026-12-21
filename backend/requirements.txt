@@ -5,3 +5,7 @@ psycopg[binary]
 alembic
 pydantic-settings
 python-multipart
+pwdlib[argon2]
+email-validator
+pytest
+httpx

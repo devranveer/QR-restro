@@ -3,12 +3,17 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.database.connection import engine
+from app.routers.setup import router as setup_router
+
 
 app = FastAPI(
     title="QR-restro API",
     description="QR-based restaurant ordering system",
     version="1.0.0"
 )
+
+# Register API routers
+app.include_router(setup_router)
 
 
 @app.get("/")

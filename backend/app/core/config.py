@@ -9,10 +9,11 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     DATABASE_URL: str
+    INITIAL_SETUP_SECRET: str
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
-        extra="ignore"
+        extra="ignore",
     )
 
 
