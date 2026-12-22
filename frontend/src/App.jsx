@@ -7,8 +7,13 @@ import AdminLayout from './components/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import Tables from './pages/admin/Tables'
 import Orders from './pages/admin/Orders'
+import Categories from './pages/admin/Categories'
+import MenuItems from './pages/admin/MenuItems'
 
-// Temporary component for pages we haven't built yet.
+import Menu from './pages/customer/Menu'
+import Cart from './pages/customer/Cart'
+import Checkout from './pages/customer/Checkout'
+
 function AdminPlaceholder({ title }) {
     return (
         <section>
@@ -18,35 +23,55 @@ function AdminPlaceholder({ title }) {
     )
 }
 
-// Main application routing configuration.
 function App() {
     return (
         <BrowserRouter>
             <Routes>
+                {/* Customer routes */}
+                <Route path="/menu" element={<Menu />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+
+                {/* Admin login */}
                 <Route path="/login" element={<Login />} />
 
+                {/* Protected admin routes */}
                 <Route element={<ProtectedRoute />}>
                     <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<AdminDashboard />} />
 
-                        {/* Orders */}
                         <Route path="orders" element={<Orders />} />
-
-                        {/* Other sections */}
-                        <Route path="menu" element={<AdminPlaceholder title="Menu Management" />} />
-                        <Route path="categories" element={<AdminPlaceholder title="Categories" />} />
-
-                        {/* Tables */}
+                        <Route path="menu" element={<MenuItems />} />
+                        <Route path="categories" element={<Categories />} />
                         <Route path="tables" element={<Tables />} />
 
-                        <Route path="customers" element={<AdminPlaceholder title="Customers" />} />
-                        <Route path="payments" element={<AdminPlaceholder title="Payments & Invoices" />} />
-                        <Route path="analytics" element={<AdminPlaceholder title="Analytics" />} />
-                        <Route path="settings" element={<AdminPlaceholder title="Restaurant Settings" />} />
+                        <Route
+                            path="customers"
+                            element={<AdminPlaceholder title="Customers" />}
+                        />
+
+                        <Route
+                            path="payments"
+                            element={<AdminPlaceholder title="Payments & Invoices" />}
+                        />
+
+                        <Route
+                            path="analytics"
+                            element={<AdminPlaceholder title="Analytics" />}
+                        />
+
+                        <Route
+                            path="settings"
+                            element={<AdminPlaceholder title="Restaurant Settings" />}
+                        />
                     </Route>
                 </Route>
 
-                <Route path="*" element={<Navigate to="/login" replace />} />
+                {/* Fallback */}
+                <Route
+                    path="*"
+                    element={<Navigate to="/login" replace />}
+                />
             </Routes>
         </BrowserRouter>
     )

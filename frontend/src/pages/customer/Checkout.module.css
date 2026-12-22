@@ -1,0 +1,301 @@
+.page {
+    min-height: 100vh;
+    background: #faf9f5;
+    color: #293b2b;
+    padding: 48px 24px 70px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    color: #9a8050;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin: 0 0 8px;
+}
+
+.header>p:last-child {
+    color: #777;
+    margin: 0;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card,
+.successCard,
+.emptyCard {
+    background: #fff;
+    border: 1px solid #e9e7df;
+    border-radius: 16px;
+    padding: 26px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin: 0 0 22px;
+}
+
+.card>label:not(.paymentOption) {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 17px 0 8px;
+}
+
+.card>input,
+.phoneInput input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #deded5;
+    border-radius: 9px;
+    padding: 0 13px;
+    outline: none;
+    font: inherit;
+    color: #293b2b;
+    background: #fff;
+}
+
+.card>input:focus,
+.phoneInput:focus-within {
+    border-color: #627b5e;
+}
+
+.phoneInput {
+    display: flex;
+    align-items: center;
+    border: 1px solid #deded5;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.phoneInput span {
+    padding: 0 13px;
+    color: #777;
+    border-right: 1px solid #deded5;
+    height: 46px;
+    display: flex;
+    align-items: center;
+}
+
+.phoneInput input {
+    border: 0;
+    border-radius: 0;
+}
+
+.paymentOption {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid #e5e4dc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.paymentOption input {
+    accent-color: #293b2b;
+    margin-top: 3px;
+}
+
+.paymentOption span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.paymentOption strong {
+    font-size: 14px;
+}
+
+.paymentOption small {
+    color: #777;
+    line-height: 1.5;
+}
+
+.summaryItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #efeee9;
+}
+
+.summaryItem div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summaryItem strong {
+    font-size: 14px;
+}
+
+.summaryItem small {
+    color: #777;
+}
+
+.summaryItem>span {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    font-size: 16px;
+}
+
+.taxNote,
+.smallNote {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.error {
+    background: #fff0ed;
+    color: #a33c2d;
+    border: 1px solid #f0c7bd;
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-size: 13px;
+}
+
+.submitButton {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 10px;
+    background: #293b2b;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submitButton:hover {
+    background: #3b543e;
+}
+
+.submitButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.successCard,
+.emptyCard {
+    max-width: 550px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.successIcon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f0e5;
+    color: #35613b;
+    font-size: 30px;
+}
+
+.successCard h1,
+.emptyCard h1 {
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.successCard>p,
+.emptyCard p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.orderNumber {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 25px 0;
+}
+
+.successDetails {
+    border-top: 1px solid #e9e7df;
+    border-bottom: 1px solid #e9e7df;
+    padding: 12px 0;
+    margin: 20px 0;
+}
+
+.successDetails p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin: 13px 0;
+}
+
+.successDetails span {
+    color: #777;
+}
+
+.trackingNote {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.token {
+    display: block;
+    padding: 12px;
+    background: #f4f3ed;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .page {
+        padding: 30px 16px 50px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+}

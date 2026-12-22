@@ -12,6 +12,7 @@ from app.routers.admin.menu_item import router as menu_item_router
 from app.routers.public.menu import router as public_menu_router
 from app.routers.admin.table import router as table_router
 from app.routers.admin.order import router as order_router
+from app.routers.public.order import router as public_order_router
 
 
 # Initialize FastAPI application.
@@ -46,6 +47,7 @@ app.include_router(menu_item_router)
 app.include_router(public_menu_router)
 app.include_router(table_router)
 app.include_router(order_router)
+app.include_router(public_order_router)
 
 # Root endpoint.
 @app.get("/")

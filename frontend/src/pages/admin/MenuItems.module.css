@@ -1,0 +1,465 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.pageHeader h2 {
+    font-size: 25px;
+    color: #293b2b;
+    margin-bottom: 7px;
+}
+
+.pageHeader p {
+    color: #85877f;
+    font-size: 14px;
+}
+
+.addButton,
+.saveButton {
+    background: #294b35;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.addButton:hover,
+.saveButton:hover {
+    background: #1e3828;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid #eae9e1;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.statCard span {
+    color: #85877f;
+    font-size: 13px;
+}
+
+.statCard strong {
+    font-size: 27px;
+    color: #294b35;
+}
+
+.toolbar {
+    display: flex;
+    gap: 14px;
+}
+
+.toolbar input,
+.toolbar select {
+    background: white;
+    border: 1px solid #e4e3db;
+    border-radius: 9px;
+    padding: 12px 15px;
+    font-size: 14px;
+    outline: none;
+}
+
+.toolbar input {
+    flex: 1;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: #718d68;
+}
+
+.itemsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.itemCard {
+    background: white;
+    border: 1px solid #eae9e1;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.itemCard:hover {
+    box-shadow: 0 8px 25px rgba(35, 55, 38, 0.08);
+    transform: translateY(-2px);
+}
+
+.imageContainer {
+    height: 185px;
+    position: relative;
+    background: #f1f0e9;
+}
+
+.imageContainer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagePlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #92978d;
+}
+
+.imagePlaceholder span {
+    font-size: 38px;
+}
+
+.imagePlaceholder small {
+    font-size: 12px;
+}
+
+.foodType {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.veg {
+    color: #268348;
+    border: 1px solid #268348;
+}
+
+.nonVeg {
+    color: #c34a3d;
+    border: 1px solid #c34a3d;
+}
+
+.itemContent {
+    padding: 17px;
+}
+
+.itemHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.itemHeading h3 {
+    font-size: 16px;
+    color: #293b2b;
+}
+
+.itemHeading strong {
+    color: #294b35;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.category {
+    color: #a0834d;
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.description {
+    color: #85877f;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+    min-height: 39px;
+}
+
+.available,
+.unavailable {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.available {
+    background: #e8f4e9;
+    color: #347849;
+}
+
+.unavailable {
+    background: #fbeceb;
+    color: #b84c45;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 8px 5px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: white;
+}
+
+.editButton {
+    border: 1px solid #d9dfd5;
+    color: #294b35;
+}
+
+.statusButton {
+    border: 1px solid #e4d9bd;
+    color: #997a3f;
+}
+
+.deleteButton {
+    border: 1px solid #f0d3d0;
+    color: #bd5148;
+}
+
+.editButton:hover {
+    background: #edf3eb;
+}
+
+.statusButton:hover {
+    background: #faf5e9;
+}
+
+.deleteButton:hover {
+    background: #fff0ef;
+}
+
+.empty {
+    background: white;
+    border: 1px dashed #d9d9ce;
+    border-radius: 14px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty span {
+    font-size: 38px;
+}
+
+.empty h3 {
+    color: #293b2b;
+    margin: 12px 0 7px;
+}
+
+.empty p {
+    color: #85877f;
+    font-size: 13px;
+}
+
+.loading {
+    padding: 40px;
+    text-align: center;
+    color: #85877f;
+}
+
+.error {
+    background: #fff0ef;
+    color: #a83d35;
+    border: 1px solid #f0d3d0;
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 30, 22, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 23px;
+}
+
+.modalHeader h3 {
+    color: #293b2b;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.modalHeader p {
+    color: #85877f;
+    font-size: 13px;
+}
+
+.closeButton {
+    border: none;
+    background: #f1f0e9;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    font-size: 23px;
+    color: #555;
+    cursor: pointer;
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal form>label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #455447;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal form input:not([type="checkbox"]),
+.modal form select,
+.modal form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #e2e2d9;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    font-family: inherit;
+    background: white;
+}
+
+.modal form input:focus,
+.modal form select:focus,
+.modal form textarea:focus {
+    border-color: #718d68;
+}
+
+.modal form textarea {
+    resize: vertical;
+}
+
+.checkboxGroup {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.checkboxGroup label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #455447;
+}
+
+.checkboxGroup input {
+    accent-color: #294b35;
+    width: 15px;
+    height: 15px;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.cancelButton {
+    background: #f1f0e9;
+    color: #555;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.saveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+    .itemsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .pageHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .itemsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .statCard {
+        padding: 15px;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+}

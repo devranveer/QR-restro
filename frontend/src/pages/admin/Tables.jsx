@@ -31,7 +31,6 @@ function Tables() {
             setTables(data)
         } catch (err) {
             console.error('Failed to fetch tables:', err)
-
             setError(
                 err.response?.data?.detail ||
                 'Unable to load restaurant tables.'
@@ -45,7 +44,29 @@ function Tables() {
         fetchTables()
     }, [])
 
-    // Generate QR code as SVG and download it.
+    // Generate customer menu URL.
+    function getMenuURL(table) {
+        return `${window.location.origin}/menu?table=${encodeURIComponent(table.public_code)}`
+    }
+
+    // Copy customer menu URL.
+    async function handleCopyURL(table) {
+        try {
+            await navigator.clipboard.writeText(getMenuURL(table))
+            setSuccess(`Menu URL for ${table.table_name} copied!`)
+            setError('')
+        } catch (err) {
+            console.error('Failed to copy URL:', err)
+            setError('Unable to copy URL. Please copy it manually.')
+        }
+    }
+
+    // Open customer menu.
+    function handleOpenMenu(table) {
+        window.open(getMenuURL(table), '_blank', 'noopener,noreferrer')
+    }
+
+    // Download QR code.
     function handleDownloadQR(table) {
         const qrElement = document.getElementById(`qr-${table.id}`)
         const svg = qrElement?.querySelector('svg')
@@ -74,7 +95,7 @@ function Tables() {
         URL.revokeObjectURL(url)
     }
 
-    // Generate multiple tables automatically.
+    // Generate multiple tables.
     async function handleGenerateTables(event) {
         event.preventDefault()
 
@@ -121,9 +142,7 @@ function Tables() {
             await fetchTables()
 
             setShowForm(false)
-            setSuccess(
-                `${createdCount} table(s) generated successfully.`
-            )
+            setSuccess(`${createdCount} table(s) generated successfully.`)
         } catch (err) {
             console.error('Failed to generate tables:', err)
 
@@ -138,7 +157,7 @@ function Tables() {
         }
     }
 
-    // Delete a restaurant table.
+    // Delete table.
     async function handleDeleteTable(tableId) {
         const confirmed = window.confirm(
             'Are you sure you want to delete this table?'
@@ -167,7 +186,7 @@ function Tables() {
         }
     }
 
-    // Activate or deactivate a table.
+    // Activate or deactivate table.
     async function handleStatusChange(table) {
         try {
             setError('')
@@ -213,6 +232,7 @@ function Tables() {
                 </div>
 
                 <button
+                    type="button"
                     className={styles.addButton}
                     onClick={() => {
                         setShowForm(!showForm)
@@ -242,7 +262,7 @@ function Tables() {
                 </div>
             </div>
 
-            {/* Success and Error Messages */}
+            {/* Messages */}
             {error && (
                 <div role="alert" className={styles.errorMessage}>
                     {error}
@@ -333,13 +353,13 @@ function Tables() {
                                     </span>
                                 </div>
 
-                                {/* QR Code */}
+                                {/* QR Code and Menu URL */}
                                 <div
                                     className={styles.qrContainer}
                                     id={`qr-${table.id}`}
                                 >
                                     <QRCodeSVG
-                                        value={`${window.location.origin}/menu?table=${encodeURIComponent(table.public_code)}`}
+                                        value={getMenuURL(table)}
                                         size={130}
                                         level="H"
                                         includeMargin
@@ -349,6 +369,26 @@ function Tables() {
                                         {table.table_name} QR Code
                                     </small>
 
+                                    <input
+                                        type="text"
+                                        readOnly
+                                        value={getMenuURL(table)}
+                                        onFocus={(event) =>
+                                            event.target.select()
+                                        }
+                                        aria-label={`${table.table_name} customer menu URL`}
+                                        style={{
+                                            width: '100%',
+                                            marginTop: '10px',
+                                            padding: '8px',
+                                            boxSizing: 'border-box',
+                                            fontSize: '11px',
+                                            border: '1px solid #e9e9e1',
+                                            borderRadius: '6px',
+                                            background: '#fffefa',
+                                        }}
+                                    />
+
                                     <button
                                         type="button"
                                         className={styles.statusButton}
@@ -356,11 +396,28 @@ function Tables() {
                                     >
                                         Download QR
                                     </button>
+
+                                    <button
+                                        type="button"
+                                        className={styles.statusButton}
+                                        onClick={() => handleCopyURL(table)}
+                                    >
+                                        Copy Menu URL
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className={styles.statusButton}
+                                        onClick={() => handleOpenMenu(table)}
+                                    >
+                                        Open Customer Menu
+                                    </button>
                                 </div>
 
-                                {/* Actions */}
+                                {/* Table Actions */}
                                 <div className={styles.cardActions}>
                                     <button
+                                        type="button"
                                         className={styles.statusButton}
                                         onClick={() =>
                                             handleStatusChange(table)
@@ -372,6 +429,7 @@ function Tables() {
                                     </button>
 
                                     <button
+                                        type="button"
                                         className={styles.deleteButton}
                                         onClick={() =>
                                             handleDeleteTable(table.id)
