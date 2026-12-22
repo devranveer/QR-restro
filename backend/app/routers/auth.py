@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 
 from app.core.config import settings
@@ -24,9 +25,10 @@ def login(data: LoginRequest, response: Response):
         key="access_token",
         value=token,
         httponly=True,
-        secure=False,  # True in production with HTTPS
-        samesite="lax",
+        secure=True,
+        samesite="none",
         max_age=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        path="/",
     )
 
     return {
@@ -40,8 +42,9 @@ def logout(response: Response):
     response.delete_cookie(
         key="access_token",
         httponly=True,
-        secure=False,
-        samesite="lax",
+        secure=True,
+        samesite="none",
+        path="/",
     )
 
     return {"message": "Logout successful"}
