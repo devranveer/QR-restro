@@ -209,3 +209,171 @@
         font-size: 26px;
     }
 }
+
+
+/* Dashboard overview heading */
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.sectionHeader p {
+    color: #85877e;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.dateLabel {
+    background: #e9ede5;
+    color: #405641;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Statistics cards layout */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid #eae8df;
+    border-radius: 12px;
+    padding: 23px 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(41, 59, 43, 0.07);
+}
+
+.statCard p {
+    font-size: 13px;
+    color: #85877e;
+    margin-bottom: 16px;
+}
+
+.statCard h3 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #293b2b;
+    margin-bottom: 9px;
+}
+
+.statCard span {
+    font-size: 11px;
+    color: #99998f;
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .sectionHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .statsGrid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+
+/* Recent orders section */
+.recentOrders {
+    background: #fff;
+    border: 1px solid #eae8df;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.recentOrders .sectionHeader {
+    margin-bottom: 22px;
+}
+
+/* Table wrapper allows horizontal scrolling on small screens */
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ordersTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ordersTable th {
+    padding: 14px 12px;
+    background: #f8f7f2;
+    color: #85877e;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ordersTable td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #eeeDE6;
+    color: #454940;
+    font-size: 13px;
+}
+
+.ordersTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Order status badges */
+.statusCompleted,
+.statusPending,
+.statusPreparing {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.statusCompleted {
+    background: #e5f2e7;
+    color: #347344;
+}
+
+.statusPending {
+    background: #fff1d9;
+    color: #a36b13;
+}
+
+.statusPreparing {
+    background: #e5edfa;
+    color: #416ca7;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .recentOrders {
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    .ordersTable th,
+    .ordersTable td {
+        padding: 13px 10px;
+    }
+}

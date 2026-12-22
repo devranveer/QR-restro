@@ -1,90 +1,128 @@
 
-import useAuth from '../../hooks/useAuth'
+import SalesChart from '../../components/admin/SalesChart'
+import TopSellingItems from '../../components/admin/TopSellingItems'
+import QuickActions from '../../components/admin/QuickActions'
 import styles from './AdminDashboard.module.css'
 
 // Main admin dashboard page.
+// Sidebar, header and logout are handled by AdminLayout.
 function AdminDashboard() {
-    // Get logged-in admin information and logout function.
-    const { user, logout } = useAuth()
-
-    // Handle admin logout.
-    async function handleLogout() {
-        try {
-            await logout()
-            window.location.href = '/login'
-        } catch (error) {
-            console.error('Logout failed:', error)
-        }
-    }
-
     return (
-        <div className={styles.dashboard}>
-            {/* Sidebar */}
-            <aside className={styles.sidebar}>
-                <div className={styles.brand}>
-                    QR-restro
+        <section className={styles.content}>
+
+            {/* Dashboard heading */}
+            <div className={styles.sectionHeader}>
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>
+                        Here's what's happening at your restaurant today.
+                    </p>
                 </div>
 
-                <p className={styles.sectionLabel}>MAIN MENU</p>
+                <span className={styles.dateLabel}>
+                    Today's Summary
+                </span>
+            </div>
 
-                <nav className={styles.navigation}>
-                    <div className={`${styles.navItem} ${styles.active}`}>
-                        <span>Overview</span>
-                    </div>
+            {/* Statistics cards */}
+            <div className={styles.statsGrid}>
+                <div className={styles.statCard}>
+                    <p>Total Orders</p>
+                    <h3>128</h3>
+                    <span>Today's orders</span>
+                </div>
 
-                    <div className={styles.navItem}>Orders</div>
-                    <div className={styles.navItem}>Menu Management</div>
-                    <div className={styles.navItem}>Categories</div>
-                    <div className={styles.navItem}>Tables & QR Codes</div>
-                    <div className={styles.navItem}>Customers</div>
-                </nav>
+                <div className={styles.statCard}>
+                    <p>Today's Revenue</p>
+                    <h3>₹24,500</h3>
+                    <span>Today's earnings</span>
+                </div>
 
-                <p className={styles.sectionLabel}>MANAGEMENT</p>
+                <div className={styles.statCard}>
+                    <p>Active Tables</p>
+                    <h3>08</h3>
+                    <span>Currently occupied</span>
+                </div>
 
-                <nav className={styles.navigation}>
-                    <div className={styles.navItem}>Payments & Invoices</div>
-                    <div className={styles.navItem}>Analytics</div>
-                    <div className={styles.navItem}>Restaurant Settings</div>
-                </nav>
+                <div className={styles.statCard}>
+                    <p>Pending Orders</p>
+                    <h3>12</h3>
+                    <span>Need attention</span>
+                </div>
+            </div>
 
-                {/* Logout button */}
-                <button
-                    className={styles.logoutButton}
-                    onClick={handleLogout}
-                >
-                    Log out
-                </button>
-            </aside>
-
-            {/* Main content */}
-            <main className={styles.mainContent}>
-                <header className={styles.header}>
+            {/* Recent orders */}
+            <div className={styles.recentOrders}>
+                <div className={styles.sectionHeader}>
                     <div>
-                        <h1>Overview</h1>
-                        <p>Welcome back to your restaurant dashboard.</p>
+                        <h2>Recent Orders</h2>
+                        <p>Latest orders from your restaurant.</p>
                     </div>
+                </div>
 
-                    <div className={styles.adminInfo}>
-                        <div className={styles.avatar}>A</div>
+                <div className={styles.tableWrapper}>
+                    <table className={styles.ordersTable}>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Table</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
 
-                        <div>
-                            <strong>Administrator</strong>
-                            <p>{user?.email}</p>
-                        </div>
-                    </div>
-                </header>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>Table 01</td>
+                                <td>2 Items</td>
+                                <td>₹450</td>
+                                <td>
+                                    <span className={styles.statusCompleted}>
+                                        Completed
+                                    </span>
+                                </td>
+                            </tr>
 
-                {/* Dashboard content */}
-                <section className={styles.content}>
-                    <h2>Dashboard overview</h2>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Table 03</td>
+                                <td>3 Items</td>
+                                <td>₹680</td>
+                                <td>
+                                    <span className={styles.statusPending}>
+                                        Pending
+                                    </span>
+                                </td>
+                            </tr>
 
-                    <p className={styles.emptyMessage}>
-                        Your restaurant dashboard is ready.
-                        We'll connect live orders, revenue and analytics here.
-                    </p>
-                </section>
-            </main>
-        </div>
+                            <tr>
+                                <td>#ORD-003</td>
+                                <td>Table 05</td>
+                                <td>1 Item</td>
+                                <td>₹220</td>
+                                <td>
+                                    <span className={styles.statusPreparing}>
+                                        Preparing
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* Weekly sales chart */}
+            <SalesChart />
+
+            {/* Top selling menu items */}
+            <TopSellingItems />
+
+            {/* Quick action shortcuts */}
+            <QuickActions />
+
+        </section>
     )
 }
 

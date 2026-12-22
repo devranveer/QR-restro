@@ -1,0 +1,146 @@
+/* Main top-selling items card */
+.itemsCard {
+    background: #fff;
+    border: 1px solid #eae8df;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    min-width: 0;
+}
+
+/* Section heading */
+.itemsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.itemsHeader h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #293b2b;
+}
+
+.itemsHeader p {
+    color: #85877e;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.periodLabel {
+    background: #e9ede5;
+    color: #405641;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* List of menu items */
+.itemsList {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Individual item row */
+.itemRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eeeDE6;
+}
+
+.itemRow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Item ranking */
+.itemRank {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9ede5;
+    color: #405641;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Item name and category */
+.itemInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.itemInfo h3 {
+    color: #293b2b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.itemInfo p {
+    color: #99998f;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Order count and revenue */
+.itemStats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    text-align: right;
+}
+
+.itemStats strong {
+    color: #405641;
+    font-size: 13px;
+}
+
+.itemStats span {
+    color: #99998f;
+    font-size: 12px;
+}
+
+/* Mobile responsive styling */
+@media (max-width: 650px) {
+    .itemsCard {
+        padding: 16px;
+        margin-top: 20px;
+    }
+
+    .itemsHeader h2 {
+        font-size: 18px;
+    }
+
+    .itemRow {
+        gap: 10px;
+    }
+
+    .itemRank {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .itemInfo h3 {
+        font-size: 12px;
+    }
+
+    .itemStats strong {
+        font-size: 11px;
+    }
+
+    .itemStats span {
+        font-size: 11px;
+    }
+}
