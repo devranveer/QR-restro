@@ -15,7 +15,6 @@ from app.routers.admin.order import router as order_router
 from app.routers.public.order import router as public_order_router
 
 
-# Initialize FastAPI application.
 app = FastAPI(
     title="QR-restro API",
     description="QR-based restaurant ordering system",
@@ -23,8 +22,6 @@ app = FastAPI(
 )
 
 
-# Allow the React frontend to communicate with the backend.
-# Both ports are included because Vite may use 5173 or 5174.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -32,14 +29,14 @@ app.add_middleware(
         "http://localhost:5174",
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
+        "https://qr-restro-one.vercel.app",
     ],
-    allow_credentials=True,  # Required for HTTP-only authentication cookies.
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# Register API routers.
 app.include_router(setup_router)
 app.include_router(auth_router)
 app.include_router(category_router)
@@ -49,7 +46,7 @@ app.include_router(table_router)
 app.include_router(order_router)
 app.include_router(public_order_router)
 
-# Root endpoint.
+
 @app.get("/")
 def home():
     return {
@@ -58,7 +55,6 @@ def home():
     }
 
 
-# Check backend health.
 @app.get("/health")
 def health_check():
     return {
@@ -66,7 +62,6 @@ def health_check():
     }
 
 
-# Check database connection.
 @app.get("/health/database")
 def database_health():
     try:
