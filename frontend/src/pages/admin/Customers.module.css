@@ -1,0 +1,160 @@
+.container {
+    padding: 24px;
+    color: #293b2b;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.header p {
+    margin: 6px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.search {
+    width: 280px;
+    max-width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #e5e2d9;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #647b62;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid #eeece5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.statCard p {
+    margin: 0 0 10px;
+    color: #777;
+    font-size: 13px;
+}
+
+.statCard h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.tableCard {
+    background: #fff;
+    border: 1px solid #eeece5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tableHeader {
+    padding: 18px 20px;
+    border-bottom: 1px solid #eeece5;
+}
+
+.tableHeader h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.table th,
+.table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f0eee8;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.table th {
+    color: #777;
+    font-weight: 500;
+    background: #fcfbf8;
+}
+
+.table td {
+    color: #293b2b;
+}
+
+.customerName {
+    font-weight: 600;
+}
+
+.customerPhone {
+    color: #777 !important;
+}
+
+.empty,
+.message {
+    padding: 35px 20px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.error {
+    color: #b42318;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 16px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .statCard {
+        padding: 15px;
+    }
+
+    .statCard h2 {
+        font-size: 20px;
+    }
+
+    .search {
+        width: 100%;
+    }
+}

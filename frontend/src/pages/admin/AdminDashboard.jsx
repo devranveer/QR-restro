@@ -23,6 +23,19 @@ const ORDER_STATUSES = [
     'CANCELLED',
 ]
 
+// Generate a readable, date-based order ID.
+function formatOrderId(order) {
+    const rawDate = order.order_date || order.created_at?.slice(0, 10)
+    const formattedDate = String(rawDate || '').replace(/-/g, '')
+    const orderNumber = String(order.order_no).padStart(3, '0')
+
+    if (formattedDate.length !== 8) {
+        return `#${orderNumber}`
+    }
+
+    return `#${formattedDate}-${orderNumber}`
+}
+
 function AdminDashboard() {
     const [orders, setOrders] = useState([])
     const [tables, setTables] = useState([])
@@ -306,7 +319,7 @@ function AdminDashboard() {
                             ) : (
                                 recentOrders.map(order => (
                                     <tr key={order.id}>
-                                        <td>#{order.order_no}</td>
+                                        <td>{formatOrderId(order)}</td>
 
                                         <td>{order.table_name}</td>
 
@@ -334,7 +347,7 @@ function AdminDashboard() {
                                                         event.target.value
                                                     )
                                                 }
-                                                aria-label={`Update status for order ${order.order_no}`}
+                                                aria-label={`Update status for order ${formatOrderId(order)}`}
                                                 style={{
                                                     border: '1px solid #e2e5dc',
                                                     background: '#fffefa',

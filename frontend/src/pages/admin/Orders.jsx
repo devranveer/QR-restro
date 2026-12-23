@@ -16,6 +16,19 @@ const ORDER_STATUSES = [
     'CANCELLED',
 ]
 
+// Generate a unique-looking display ID using date + daily order number.
+function formatOrderId(order) {
+    const rawDate = order.order_date || order.created_at?.slice(0, 10)
+    const formattedDate = String(rawDate || '').replace(/-/g, '')
+    const orderNumber = String(order.order_no).padStart(3, '0')
+
+    if (formattedDate.length !== 8) {
+        return `#${orderNumber}`
+    }
+
+    return `#${formattedDate}-${orderNumber}`
+}
+
 function formatAmount(amount) {
     return new Intl.NumberFormat('en-IN', {
         style: 'currency',
@@ -53,7 +66,6 @@ function Orders() {
     const [search, setSearch] = useState('')
     const [selectedOrder, setSelectedOrder] = useState(null)
 
-    // Fetch real orders from backend.
     async function fetchOrders() {
         try {
             setLoading(true)
@@ -78,7 +90,6 @@ function Orders() {
         fetchOrders()
     }, [])
 
-    // Update order status.
     async function handleStatusChange(orderId, newStatus) {
         try {
             setUpdatingOrder(orderId)
@@ -93,13 +104,16 @@ function Orders() {
             setOrders((previous) =>
                 previous.map((order) =>
                     order.id === orderId
-                        ? updatedOrder
+                        ? { ...order, ...updatedOrder }
                         : order
                 )
             )
 
             if (selectedOrder?.id === orderId) {
-                setSelectedOrder(updatedOrder)
+                setSelectedOrder((previous) => ({
+                    ...previous,
+                    ...updatedOrder,
+                }))
             }
 
             setSuccess('Order status updated successfully.')
@@ -116,7 +130,6 @@ function Orders() {
         }
     }
 
-    // Dashboard statistics.
     const statistics = useMemo(() => {
         return {
             total: orders.length,
@@ -135,7 +148,6 @@ function Orders() {
         }
     }, [orders])
 
-    // Search and filter orders.
     const filteredOrders = useMemo(() => {
         return orders.filter((order) => {
             const matchesFilter =
@@ -144,6 +156,7 @@ function Orders() {
             const searchText = search.toLowerCase()
 
             const matchesSearch =
+                formatOrderId(order).toLowerCase().includes(searchText) ||
                 String(order.order_no).includes(searchText) ||
                 order.customer_name?.toLowerCase().includes(searchText) ||
                 order.table_name?.toLowerCase().includes(searchText) ||
@@ -176,7 +189,6 @@ function Orders() {
 
             {/* Statistics */}
             <div className={styles.statsGrid}>
-
                 <div className={styles.statCard}>
                     <span>Total Orders</span>
                     <h3>{statistics.total}</h3>
@@ -196,7 +208,6 @@ function Orders() {
                     <span>Completed</span>
                     <h3>{statistics.completed}</h3>
                 </div>
-
             </div>
 
             {/* Messages */}
@@ -214,7 +225,6 @@ function Orders() {
 
             {/* Orders Section */}
             <div className={styles.orderSection}>
-
                 <div className={styles.sectionHeader}>
                     <div>
                         <h3>All Orders</h3>
@@ -226,7 +236,6 @@ function Orders() {
 
                 {/* Search and Filters */}
                 <div className={styles.filters}>
-
                     <input
                         type="text"
                         placeholder="Search order, customer or table..."
@@ -250,7 +259,6 @@ function Orders() {
                             </option>
                         ))}
                     </select>
-
                 </div>
 
                 {/* Orders Table */}
@@ -259,13 +267,11 @@ function Orders() {
                         Loading orders...
                     </p>
                 ) : filteredOrders.length > 0 ? (
-
                     <div className={styles.tableWrapper}>
                         <table className={styles.ordersTable}>
-
                             <thead>
                                 <tr>
-                                    <th>Order</th>
+                                    <th>Order ID</th>
                                     <th>Customer</th>
                                     <th>Table</th>
                                     <th>Items</th>
@@ -278,12 +284,10 @@ function Orders() {
 
                             <tbody>
                                 {filteredOrders.map((order) => (
-
                                     <tr key={order.id}>
-
                                         <td>
                                             <strong>
-                                                #{String(order.order_no).padStart(3, '0')}
+                                                {formatOrderId(order)}
                                             </strong>
 
                                             <small className={styles.dateText}>
@@ -292,7 +296,9 @@ function Orders() {
                                         </td>
 
                                         <td>
-                                            <strong>{order.customer_name}</strong>
+                                            <strong>
+                                                {order.customer_name}
+                                            </strong>
 
                                             <small className={styles.dateText}>
                                                 {order.customer_phone}
@@ -327,7 +333,6 @@ function Orders() {
 
                                         <td>
                                             <div className={styles.actionButtons}>
-
                                                 <button
                                                     className={styles.viewButton}
                                                     onClick={() =>
@@ -356,18 +361,13 @@ function Orders() {
                                                         </option>
                                                     ))}
                                                 </select>
-
                                             </div>
                                         </td>
-
                                     </tr>
-
                                 ))}
                             </tbody>
-
                         </table>
                     </div>
-
                 ) : (
                     <p className={styles.emptyMessage}>
                         {orders.length === 0
@@ -375,20 +375,16 @@ function Orders() {
                             : 'No orders match your search or filter.'}
                     </p>
                 )}
-
             </div>
 
             {/* Order Details Popup */}
             {selectedOrder && (
-
                 <div className={styles.modalOverlay}>
-
                     <div className={styles.modal}>
-
                         <div className={styles.modalHeader}>
                             <div>
                                 <h3>
-                                    Order #{String(selectedOrder.order_no).padStart(3, '0')}
+                                    {formatOrderId(selectedOrder)}
                                 </h3>
 
                                 <p>
@@ -426,9 +422,7 @@ function Orders() {
                         </h4>
 
                         <div className={styles.itemsList}>
-
                             {selectedOrder.items?.map((item) => (
-
                                 <div
                                     className={styles.itemRow}
                                     key={item.id}
@@ -451,9 +445,7 @@ function Orders() {
                                         {formatAmount(item.total_price)}
                                     </strong>
                                 </div>
-
                             ))}
-
                         </div>
 
                         <div className={styles.billDetails}>
@@ -490,13 +482,9 @@ function Orders() {
                                 {formatStatus(selectedOrder.payment_status)}
                             </p>
                         </div>
-
                     </div>
-
                 </div>
-
             )}
-
         </section>
     )
 }

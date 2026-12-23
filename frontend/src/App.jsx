@@ -1,19 +1,25 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
+// Admin pages
 import Login from './pages/admin/Login'
-import ProtectedRoute from './routes'
-import AdminLayout from './components/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import Tables from './pages/admin/Tables'
 import Orders from './pages/admin/Orders'
 import Categories from './pages/admin/Categories'
 import MenuItems from './pages/admin/MenuItems'
+import Customers from './pages/admin/Customers'
 
+// Admin components
+import ProtectedRoute from './routes'
+import AdminLayout from './components/admin/AdminLayout'
+
+// Customer pages
 import Menu from './pages/customer/Menu'
 import Cart from './pages/customer/Cart'
 import Checkout from './pages/customer/Checkout'
 
+// Placeholder for sections under development.
 function AdminPlaceholder({ title }) {
     return (
         <section>
@@ -44,30 +50,32 @@ function App() {
                         <Route path="menu" element={<MenuItems />} />
                         <Route path="categories" element={<Categories />} />
                         <Route path="tables" element={<Tables />} />
-
-                        <Route
-                            path="customers"
-                            element={<AdminPlaceholder title="Customers" />}
-                        />
+                        <Route path="customers" element={<Customers />} />
 
                         <Route
                             path="payments"
-                            element={<AdminPlaceholder title="Payments & Invoices" />}
+                            element={
+                                <AdminPlaceholder title="Payments & Invoices" />
+                            }
                         />
 
                         <Route
                             path="analytics"
-                            element={<AdminPlaceholder title="Analytics" />}
+                            element={
+                                <AdminPlaceholder title="Analytics" />
+                            }
                         />
 
                         <Route
                             path="settings"
-                            element={<AdminPlaceholder title="Restaurant Settings" />}
+                            element={
+                                <AdminPlaceholder title="Restaurant Settings" />
+                            }
                         />
                     </Route>
                 </Route>
 
-                {/* Fallback */}
+                {/* Fallback route */}
                 <Route
                     path="*"
                     element={<Navigate to="/login" replace />}
