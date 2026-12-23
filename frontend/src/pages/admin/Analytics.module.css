@@ -1,0 +1,309 @@
+.page {
+    padding: 28px;
+    color: #293b2b;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.header h2 {
+    margin: 0 0 7px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.header p {
+    margin: 0;
+    color: #858b80;
+    font-size: 14px;
+}
+
+.periodSelect {
+    min-width: 145px;
+    padding: 11px 14px;
+    border: 1px solid #e3e5dc;
+    border-radius: 9px;
+    background: #fff;
+    color: #293b2b;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.periodSelect:focus {
+    border-color: #496b4c;
+}
+
+/* Statistics */
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid #e9e9df;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+}
+
+.statCard span {
+    color: #858b80;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.statCard strong {
+    color: #293b2b;
+    font-size: 23px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.statCard small {
+    color: #999e94;
+    font-size: 11px;
+}
+
+/* Chart cards */
+
+.chartCard {
+    background: #fff;
+    border: 1px solid #e9e9df;
+    border-radius: 14px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.cardHeader h3 {
+    margin: 0 0 6px;
+    color: #293b2b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cardHeader p {
+    margin: 0;
+    color: #92968d;
+    font-size: 12px;
+}
+
+.cardHeader>strong {
+    color: #496b4c;
+    font-size: 19px;
+}
+
+/* Revenue chart */
+
+.chart {
+    width: 100%;
+    height: 310px;
+    min-width: 0;
+}
+
+/* Bottom charts */
+
+.bottomGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.pieChart {
+    width: 100%;
+    height: 210px;
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 10px;
+}
+
+.legend>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #687166;
+}
+
+.legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend strong {
+    color: #293b2b;
+    font-size: 12px;
+}
+
+/* Top-selling items */
+
+.barChart {
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+.noData {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #92968d;
+    font-size: 13px;
+}
+
+/* Payment summary */
+
+.paymentSummary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.paymentSummary>div {
+    background: #fff;
+    border: 1px solid #e9e9df;
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.paymentSummary span {
+    color: #858b80;
+    font-size: 13px;
+}
+
+.paymentSummary strong {
+    color: #293b2b;
+    font-size: 22px;
+}
+
+/* Loading and errors */
+
+.message {
+    color: #858b80;
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+.error {
+    padding: 15px;
+    border-radius: 9px;
+    background: #fdebea;
+    color: #b83b36;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .statsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .page {
+        padding: 18px;
+    }
+
+    .bottomGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart {
+        height: 260px;
+    }
+}
+
+@media (max-width: 520px) {
+    .page {
+        padding: 14px;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header h2 {
+        font-size: 22px;
+    }
+
+    .periodSelect {
+        width: 100%;
+    }
+
+    .statsGrid {
+        gap: 10px;
+    }
+
+    .statCard {
+        padding: 15px;
+    }
+
+    .statCard strong {
+        font-size: 18px;
+    }
+
+    .chartCard {
+        padding: 15px;
+    }
+
+    .cardHeader>strong {
+        font-size: 15px;
+    }
+
+    .paymentSummary {
+        gap: 10px;
+    }
+
+    .paymentSummary>div {
+        padding: 15px;
+    }
+
+    .paymentSummary strong {
+        font-size: 17px;
+    }
+
+    .barChart {
+        height: 250px;
+    }
+}
