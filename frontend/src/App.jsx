@@ -9,6 +9,7 @@ import Orders from './pages/admin/Orders'
 import Categories from './pages/admin/Categories'
 import MenuItems from './pages/admin/MenuItems'
 import Customers from './pages/admin/Customers'
+import Payments from './pages/admin/Payments'
 
 // Admin components
 import ProtectedRoute from './routes'
@@ -52,13 +53,13 @@ function App() {
                         <Route path="tables" element={<Tables />} />
                         <Route path="customers" element={<Customers />} />
 
+                        {/* Payments & Invoices */}
                         <Route
                             path="payments"
-                            element={
-                                <AdminPlaceholder title="Payments & Invoices" />
-                            }
+                            element={<Payments />}
                         />
 
+                        {/* Sections under development */}
                         <Route
                             path="analytics"
                             element={
