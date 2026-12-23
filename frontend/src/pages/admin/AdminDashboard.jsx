@@ -5,16 +5,31 @@ import SalesChart from '../../components/admin/SalesChart'
 import TopSellingItems from '../../components/admin/TopSellingItems'
 import QuickActions from '../../components/admin/QuickActions'
 
-import { getOrders } from '../../services/orders'
+import {
+    getOrders,
+    updateOrderStatus,
+} from '../../services/orders'
+
 import { getTables } from '../../services/tables'
 
 import styles from './AdminDashboard.module.css'
+
+const ORDER_STATUSES = [
+    'NEW',
+    'ACCEPTED',
+    'PREPARING',
+    'READY',
+    'COMPLETED',
+    'CANCELLED',
+]
 
 function AdminDashboard() {
     const [orders, setOrders] = useState([])
     const [tables, setTables] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+    const [success, setSuccess] = useState('')
+    const [updatingOrder, setUpdatingOrder] = useState(null)
 
     useEffect(() => {
         async function fetchDashboardData() {
@@ -31,6 +46,7 @@ function AdminDashboard() {
                 setTables(Array.isArray(tablesData) ? tablesData : [])
             } catch (err) {
                 console.error('Dashboard loading error:', err)
+
                 setError(
                     err.response?.data?.detail ||
                     'Unable to load dashboard data. Please refresh.'
@@ -43,7 +59,41 @@ function AdminDashboard() {
         fetchDashboardData()
     }, [])
 
-    const formatDate = (date) => {
+    // Update an order's status through the backend.
+    async function handleStatusChange(orderId, newStatus) {
+        try {
+            setUpdatingOrder(orderId)
+            setError('')
+            setSuccess('')
+
+            const updatedOrder = await updateOrderStatus(
+                orderId,
+                newStatus
+            )
+
+            setOrders(previous =>
+                previous.map(order =>
+                    order.id === orderId
+                        ? { ...order, ...updatedOrder }
+                        : order
+                )
+            )
+
+            setSuccess('Order status updated successfully.')
+        } catch (err) {
+            console.error('Failed to update order status:', err)
+
+            setError(
+                err.response?.data?.detail ||
+                'Unable to update order status.'
+            )
+        } finally {
+            setUpdatingOrder(null)
+        }
+    }
+
+    // Get today's date in local YYYY-MM-DD format.
+    const formatDate = date => {
         const year = date.getFullYear()
         const month = String(date.getMonth() + 1).padStart(2, '0')
         const day = String(date.getDate()).padStart(2, '0')
@@ -57,7 +107,12 @@ function AdminDashboard() {
         order => String(order.order_date).slice(0, 10) === today
     )
 
-    const pendingStatuses = ['NEW', 'ACCEPTED', 'PREPARING', 'READY']
+    const pendingStatuses = [
+        'NEW',
+        'ACCEPTED',
+        'PREPARING',
+        'READY',
+    ]
 
     const pendingOrders = todayOrders.filter(
         order => pendingStatuses.includes(order.status)
@@ -79,20 +134,25 @@ function AdminDashboard() {
         )
         .slice(0, 5)
 
-    // Calculate revenue for the last seven days.
+    // Revenue for the last seven days.
     const weeklyOrders = orders.filter(order => {
         const orderDate = String(order.order_date).slice(0, 10)
         const date = new Date(`${orderDate}T00:00:00`)
         const startDate = new Date()
+
         startDate.setHours(0, 0, 0, 0)
         startDate.setDate(startDate.getDate() - 6)
 
-        return date >= startDate && date <= new Date()
-            && order.status !== 'CANCELLED'
+        return (
+            date >= startDate &&
+            date <= new Date() &&
+            order.status !== 'CANCELLED'
+        )
     })
 
     const salesData = Array.from({ length: 7 }, (_, index) => {
         const date = new Date()
+
         date.setHours(0, 0, 0, 0)
         date.setDate(date.getDate() - (6 - index))
 
@@ -108,12 +168,14 @@ function AdminDashboard() {
             )
 
         return {
-            day: date.toLocaleDateString('en-IN', { weekday: 'short' }),
+            day: date.toLocaleDateString('en-IN', {
+                weekday: 'short',
+            }),
             revenue,
         }
     })
 
-    // Calculate best-selling items from order details.
+    // Calculate top-selling items.
     const itemSales = {}
 
     weeklyOrders.forEach(order => {
@@ -146,30 +208,20 @@ function AdminDashboard() {
         }).format(amount)
 
     const formatStatus = status =>
-        String(status || '').replaceAll('_', ' ')
-
-    const getStatusClass = status => {
-        switch (status) {
-            case 'COMPLETED':
-                return styles.statusCompleted
-            case 'PREPARING':
-            case 'READY':
-                return styles.statusPreparing
-            case 'NEW':
-            case 'ACCEPTED':
-            case 'CANCELLED':
-                return styles.statusPending
-            default:
-                return ''
-        }
-    }
+        status
+            ? status.charAt(0) + status.slice(1).toLowerCase()
+            : '-'
 
     return (
         <section className={styles.content}>
+
+            {/* Dashboard heading */}
             <div className={styles.sectionHeader}>
                 <div>
                     <h2>Dashboard Overview</h2>
-                    <p>Here's what's happening at your restaurant today.</p>
+                    <p>
+                        Here's what's happening at your restaurant today.
+                    </p>
                 </div>
 
                 <span className={styles.dateLabel}>
@@ -177,12 +229,20 @@ function AdminDashboard() {
                 </span>
             </div>
 
+            {/* Update messages */}
             {error && (
                 <p role="alert" style={{ color: '#dc2626' }}>
                     {error}
                 </p>
             )}
 
+            {success && (
+                <p role="status" style={{ color: '#356b3b' }}>
+                    {success}
+                </p>
+            )}
+
+            {/* Statistics cards */}
             <div className={styles.statsGrid}>
                 <div className={styles.statCard}>
                     <p>Total Orders</p>
@@ -192,7 +252,9 @@ function AdminDashboard() {
 
                 <div className={styles.statCard}>
                     <p>Today's Revenue</p>
-                    <h3>{loading ? '...' : formatCurrency(todayRevenue)}</h3>
+                    <h3>
+                        {loading ? '...' : formatCurrency(todayRevenue)}
+                    </h3>
                     <span>Non-cancelled order value</span>
                 </div>
 
@@ -209,6 +271,7 @@ function AdminDashboard() {
                 </div>
             </div>
 
+            {/* Recent orders */}
             <div className={styles.recentOrders}>
                 <div className={styles.sectionHeader}>
                     <div>
@@ -236,13 +299,17 @@ function AdminDashboard() {
                                 </tr>
                             ) : recentOrders.length === 0 ? (
                                 <tr>
-                                    <td colSpan="5">No orders found.</td>
+                                    <td colSpan="5">
+                                        No orders found.
+                                    </td>
                                 </tr>
                             ) : (
                                 recentOrders.map(order => (
                                     <tr key={order.id}>
                                         <td>#{order.order_no}</td>
+
                                         <td>{order.table_name}</td>
+
                                         <td>
                                             {(order.items || []).reduce(
                                                 (total, item) =>
@@ -250,15 +317,50 @@ function AdminDashboard() {
                                                 0
                                             )} Items
                                         </td>
+
                                         <td>
                                             {formatCurrency(
                                                 Number(order.total_amount || 0)
                                             )}
                                         </td>
+
                                         <td>
-                                            <span className={getStatusClass(order.status)}>
-                                                {formatStatus(order.status)}
-                                            </span>
+                                            <select
+                                                value={order.status}
+                                                disabled={updatingOrder === order.id}
+                                                onChange={event =>
+                                                    handleStatusChange(
+                                                        order.id,
+                                                        event.target.value
+                                                    )
+                                                }
+                                                aria-label={`Update status for order ${order.order_no}`}
+                                                style={{
+                                                    border: '1px solid #e2e5dc',
+                                                    background: '#fffefa',
+                                                    color: '#293b2b',
+                                                    borderRadius: '7px',
+                                                    padding: '8px 10px',
+                                                    font: 'inherit',
+                                                    fontSize: '13px',
+                                                    cursor: updatingOrder === order.id
+                                                        ? 'wait'
+                                                        : 'pointer',
+                                                    opacity: updatingOrder === order.id
+                                                        ? 0.6
+                                                        : 1,
+                                                    maxWidth: '145px',
+                                                }}
+                                            >
+                                                {ORDER_STATUSES.map(status => (
+                                                    <option
+                                                        key={status}
+                                                        value={status}
+                                                    >
+                                                        {formatStatus(status)}
+                                                    </option>
+                                                ))}
+                                            </select>
                                         </td>
                                     </tr>
                                 ))
@@ -268,11 +370,21 @@ function AdminDashboard() {
                 </div>
             </div>
 
-            <SalesChart data={salesData} loading={loading} />
+            {/* Sales chart */}
+            <SalesChart
+                data={salesData}
+                loading={loading}
+            />
 
-            <TopSellingItems items={topItems} loading={loading} />
+            {/* Top-selling items */}
+            <TopSellingItems
+                items={topItems}
+                loading={loading}
+            />
 
+            {/* Quick navigation */}
             <QuickActions />
+
         </section>
     )
 }
