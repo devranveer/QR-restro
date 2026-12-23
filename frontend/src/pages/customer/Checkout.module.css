@@ -1,3 +1,4 @@
+/* Main page */
 .page {
     min-height: 100vh;
     background: #faf9f5;
@@ -32,6 +33,7 @@
     margin: 0;
 }
 
+/* Checkout layout */
 .layout {
     display: grid;
     grid-template-columns: 1.4fr 0.9fr;
@@ -84,6 +86,7 @@
     border-color: #627b5e;
 }
 
+/* Phone input */
 .phoneInput {
     display: flex;
     align-items: center;
@@ -106,6 +109,7 @@
     border-radius: 0;
 }
 
+/* Payment options */
 .paymentOption {
     display: flex;
     align-items: flex-start;
@@ -137,6 +141,7 @@
     line-height: 1.5;
 }
 
+/* Order summary */
 .summaryItem {
     display: flex;
     justify-content: space-between;
@@ -182,6 +187,7 @@
     margin-top: 15px;
 }
 
+/* Error */
 .error {
     background: #fff0ed;
     color: #a33c2d;
@@ -191,6 +197,7 @@
     font-size: 13px;
 }
 
+/* Place order button */
 .submitButton {
     width: 100%;
     min-height: 50px;
@@ -212,6 +219,7 @@
     cursor: not-allowed;
 }
 
+/* Success and empty cards */
 .successCard,
 .emptyCard {
     max-width: 550px;
@@ -220,8 +228,8 @@
 }
 
 .successIcon {
-    width: 58px;
-    height: 58px;
+    width: 76px;
+    height: 76px;
     display: grid;
     place-items: center;
     margin: 0 auto 20px;
@@ -282,6 +290,247 @@
     font-size: 12px;
 }
 
+/* Empty card button */
+.emptyCard button {
+    min-height: 46px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 9px;
+    background: #293b2b;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Success animation */
+.successCard {
+    animation: successCardEnter 0.65s ease both;
+}
+
+.successIcon {
+    animation: successIconPop 0.5s ease 0.2s both;
+}
+
+.checkmark {
+    width: 52px;
+    height: 52px;
+    overflow: visible;
+}
+
+.checkCircle {
+    stroke: #35613b;
+    stroke-width: 2;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: drawCircle 0.7s ease forwards;
+}
+
+.checkPath {
+    stroke: #35613b;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: drawCheck 0.4s ease 0.65s forwards;
+}
+
+@keyframes successCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes successIconPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes drawCircle {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes drawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Success page buttons */
+.successActions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.invoiceButton,
+.menuButton {
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.invoiceButton {
+    background: #293b2b;
+    color: #fff;
+    border: 1px solid #293b2b;
+}
+
+.invoiceButton:hover {
+    background: #3b543e;
+    transform: translateY(-2px);
+}
+
+.menuButton {
+    background: #fff;
+    color: #293b2b;
+    border: 1px solid #d9ded5;
+}
+
+.menuButton:hover {
+    background: #f4f5ef;
+}
+
+/* Invoice */
+.invoicePrint {
+    display: none;
+    background: #fff;
+    color: #293b2b;
+}
+
+.invoiceHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #293b2b;
+}
+
+.invoiceHeader h1 {
+    font-size: 25px;
+    margin: 0 0 6px;
+}
+
+.invoiceHeader p {
+    color: #777;
+    margin: 0;
+}
+
+.invoiceLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: right;
+}
+
+.invoiceLabel strong {
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.invoiceLabel span {
+    font-size: 13px;
+}
+
+.invoiceMeta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.invoiceMeta strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.invoiceMeta p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.invoiceTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.invoiceTable th,
+.invoiceTable td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e9e7df;
+    font-size: 13px;
+}
+
+.invoiceTable th {
+    background: #f4f5ef;
+    font-weight: 700;
+}
+
+.invoiceTable th:not(:first-child),
+.invoiceTable td:not(:first-child) {
+    text-align: right;
+}
+
+.invoiceTotals {
+    width: min(100%, 340px);
+    margin: 25px 0 0 auto;
+}
+
+.invoiceTotals p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.invoiceGrandTotal {
+    padding-top: 14px;
+    border-top: 2px solid #293b2b;
+    font-size: 17px !important;
+}
+
+.invoiceFooter {
+    text-align: center;
+    border-top: 1px solid #e9e7df;
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.invoiceFooter p {
+    color: #777;
+    font-size: 12px;
+}
+
+/* Responsive */
 @media (max-width: 760px) {
     .page {
         padding: 30px 16px 50px;
@@ -297,5 +546,81 @@
 
     .card {
         padding: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .successActions {
+        flex-direction: column;
+    }
+
+    .invoiceButton,
+    .menuButton {
+        width: 100%;
+    }
+
+    .invoiceMeta {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .invoiceHeader h1 {
+        font-size: 20px;
+    }
+}
+
+/* Print invoice only */
+@media print {
+    @page {
+        size: A4;
+        margin: 18mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .invoicePrint,
+    .invoicePrint * {
+        visibility: visible !important;
+    }
+
+    .invoicePrint {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        color: #000;
+    }
+
+    .page {
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        background: #fff;
+    }
+
+    .invoiceTable th {
+        background: #f4f5ef !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .successCard,
+    .successIcon,
+    .checkCircle,
+    .checkPath {
+        animation: none;
+    }
+
+    .checkCircle,
+    .checkPath {
+        stroke-dashoffset: 0;
     }
 }

@@ -46,6 +46,7 @@ class PublicOrderResponse(BaseModel):
     order_date: date
 
     public_token: str
+    table_name: str
 
     customer_name: str
     status: str

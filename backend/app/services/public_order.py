@@ -2,7 +2,6 @@
 import secrets
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
-from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
@@ -205,6 +204,12 @@ def build_order_response(
     order: Order,
 ) -> dict:
 
+    # Fetch the actual table linked to this order.
+    table = db.get(
+        RestaurantTable,
+        order.table_id,
+    )
+
     items = db.scalars(
         select(OrderItem).where(
             OrderItem.order_id == order.id
@@ -216,6 +221,7 @@ def build_order_response(
         "order_no": order.order_no,
         "order_date": order.order_date,
         "public_token": order.public_token,
+        "table_name": table.table_name if table else None,
         "customer_name": order.customer_name,
         "status": order.status,
         "payment_status": order.payment_status,
