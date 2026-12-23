@@ -1,22 +1,175 @@
 
+import { useEffect, useState } from 'react'
+
 import SalesChart from '../../components/admin/SalesChart'
 import TopSellingItems from '../../components/admin/TopSellingItems'
 import QuickActions from '../../components/admin/QuickActions'
+
+import { getOrders } from '../../services/orders'
+import { getTables } from '../../services/tables'
+
 import styles from './AdminDashboard.module.css'
 
-// Main admin dashboard page.
-// Sidebar, header and logout are handled by AdminLayout.
 function AdminDashboard() {
+    const [orders, setOrders] = useState([])
+    const [tables, setTables] = useState([])
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        async function fetchDashboardData() {
+            try {
+                setLoading(true)
+                setError('')
+
+                const [ordersData, tablesData] = await Promise.all([
+                    getOrders(),
+                    getTables(),
+                ])
+
+                setOrders(Array.isArray(ordersData) ? ordersData : [])
+                setTables(Array.isArray(tablesData) ? tablesData : [])
+            } catch (err) {
+                console.error('Dashboard loading error:', err)
+                setError(
+                    err.response?.data?.detail ||
+                    'Unable to load dashboard data. Please refresh.'
+                )
+            } finally {
+                setLoading(false)
+            }
+        }
+
+        fetchDashboardData()
+    }, [])
+
+    const formatDate = (date) => {
+        const year = date.getFullYear()
+        const month = String(date.getMonth() + 1).padStart(2, '0')
+        const day = String(date.getDate()).padStart(2, '0')
+
+        return `${year}-${month}-${day}`
+    }
+
+    const today = formatDate(new Date())
+
+    const todayOrders = orders.filter(
+        order => String(order.order_date).slice(0, 10) === today
+    )
+
+    const pendingStatuses = ['NEW', 'ACCEPTED', 'PREPARING', 'READY']
+
+    const pendingOrders = todayOrders.filter(
+        order => pendingStatuses.includes(order.status)
+    )
+
+    const activeTables = tables.filter(table => table.is_active)
+
+    const todayRevenue = todayOrders
+        .filter(order => order.status !== 'CANCELLED')
+        .reduce(
+            (total, order) => total + Number(order.total_amount || 0),
+            0
+        )
+
+    const recentOrders = [...orders]
+        .sort(
+            (a, b) =>
+                new Date(b.created_at) - new Date(a.created_at)
+        )
+        .slice(0, 5)
+
+    // Calculate revenue for the last seven days.
+    const weeklyOrders = orders.filter(order => {
+        const orderDate = String(order.order_date).slice(0, 10)
+        const date = new Date(`${orderDate}T00:00:00`)
+        const startDate = new Date()
+        startDate.setHours(0, 0, 0, 0)
+        startDate.setDate(startDate.getDate() - 6)
+
+        return date >= startDate && date <= new Date()
+            && order.status !== 'CANCELLED'
+    })
+
+    const salesData = Array.from({ length: 7 }, (_, index) => {
+        const date = new Date()
+        date.setHours(0, 0, 0, 0)
+        date.setDate(date.getDate() - (6 - index))
+
+        const dateKey = formatDate(date)
+
+        const revenue = weeklyOrders
+            .filter(order =>
+                String(order.order_date).slice(0, 10) === dateKey
+            )
+            .reduce(
+                (total, order) => total + Number(order.total_amount || 0),
+                0
+            )
+
+        return {
+            day: date.toLocaleDateString('en-IN', { weekday: 'short' }),
+            revenue,
+        }
+    })
+
+    // Calculate best-selling items from order details.
+    const itemSales = {}
+
+    weeklyOrders.forEach(order => {
+        (order.items || []).forEach(item => {
+            const name = item.item_name || 'Unknown Item'
+
+            if (!itemSales[name]) {
+                itemSales[name] = {
+                    id: name,
+                    name,
+                    orders: 0,
+                    revenue: 0,
+                }
+            }
+
+            itemSales[name].orders += Number(item.quantity || 0)
+            itemSales[name].revenue += Number(item.total_price || 0)
+        })
+    })
+
+    const topItems = Object.values(itemSales)
+        .sort((a, b) => b.orders - a.orders)
+        .slice(0, 5)
+
+    const formatCurrency = amount =>
+        new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 2,
+        }).format(amount)
+
+    const formatStatus = status =>
+        String(status || '').replaceAll('_', ' ')
+
+    const getStatusClass = status => {
+        switch (status) {
+            case 'COMPLETED':
+                return styles.statusCompleted
+            case 'PREPARING':
+            case 'READY':
+                return styles.statusPreparing
+            case 'NEW':
+            case 'ACCEPTED':
+            case 'CANCELLED':
+                return styles.statusPending
+            default:
+                return ''
+        }
+    }
+
     return (
         <section className={styles.content}>
-
-            {/* Dashboard heading */}
             <div className={styles.sectionHeader}>
                 <div>
                     <h2>Dashboard Overview</h2>
-                    <p>
-                        Here's what's happening at your restaurant today.
-                    </p>
+                    <p>Here's what's happening at your restaurant today.</p>
                 </div>
 
                 <span className={styles.dateLabel}>
@@ -24,34 +177,38 @@ function AdminDashboard() {
                 </span>
             </div>
 
-            {/* Statistics cards */}
+            {error && (
+                <p role="alert" style={{ color: '#dc2626' }}>
+                    {error}
+                </p>
+            )}
+
             <div className={styles.statsGrid}>
                 <div className={styles.statCard}>
                     <p>Total Orders</p>
-                    <h3>128</h3>
+                    <h3>{loading ? '...' : todayOrders.length}</h3>
                     <span>Today's orders</span>
                 </div>
 
                 <div className={styles.statCard}>
                     <p>Today's Revenue</p>
-                    <h3>₹24,500</h3>
-                    <span>Today's earnings</span>
+                    <h3>{loading ? '...' : formatCurrency(todayRevenue)}</h3>
+                    <span>Non-cancelled order value</span>
                 </div>
 
                 <div className={styles.statCard}>
                     <p>Active Tables</p>
-                    <h3>08</h3>
-                    <span>Currently occupied</span>
+                    <h3>{loading ? '...' : activeTables.length}</h3>
+                    <span>Enabled restaurant tables</span>
                 </div>
 
                 <div className={styles.statCard}>
                     <p>Pending Orders</p>
-                    <h3>12</h3>
-                    <span>Need attention</span>
+                    <h3>{loading ? '...' : pendingOrders.length}</h3>
+                    <span>Today's orders needing attention</span>
                 </div>
             </div>
 
-            {/* Recent orders */}
             <div className={styles.recentOrders}>
                 <div className={styles.sectionHeader}>
                     <div>
@@ -73,55 +230,49 @@ function AdminDashboard() {
                         </thead>
 
                         <tbody>
-                            <tr>
-                                <td>#ORD-001</td>
-                                <td>Table 01</td>
-                                <td>2 Items</td>
-                                <td>₹450</td>
-                                <td>
-                                    <span className={styles.statusCompleted}>
-                                        Completed
-                                    </span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>#ORD-002</td>
-                                <td>Table 03</td>
-                                <td>3 Items</td>
-                                <td>₹680</td>
-                                <td>
-                                    <span className={styles.statusPending}>
-                                        Pending
-                                    </span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td>#ORD-003</td>
-                                <td>Table 05</td>
-                                <td>1 Item</td>
-                                <td>₹220</td>
-                                <td>
-                                    <span className={styles.statusPreparing}>
-                                        Preparing
-                                    </span>
-                                </td>
-                            </tr>
+                            {loading ? (
+                                <tr>
+                                    <td colSpan="5">Loading orders...</td>
+                                </tr>
+                            ) : recentOrders.length === 0 ? (
+                                <tr>
+                                    <td colSpan="5">No orders found.</td>
+                                </tr>
+                            ) : (
+                                recentOrders.map(order => (
+                                    <tr key={order.id}>
+                                        <td>#{order.order_no}</td>
+                                        <td>{order.table_name}</td>
+                                        <td>
+                                            {(order.items || []).reduce(
+                                                (total, item) =>
+                                                    total + Number(item.quantity || 0),
+                                                0
+                                            )} Items
+                                        </td>
+                                        <td>
+                                            {formatCurrency(
+                                                Number(order.total_amount || 0)
+                                            )}
+                                        </td>
+                                        <td>
+                                            <span className={getStatusClass(order.status)}>
+                                                {formatStatus(order.status)}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            {/* Weekly sales chart */}
-            <SalesChart />
+            <SalesChart data={salesData} loading={loading} />
 
-            {/* Top selling menu items */}
-            <TopSellingItems />
+            <TopSellingItems items={topItems} loading={loading} />
 
-            {/* Quick action shortcuts */}
             <QuickActions />
-
         </section>
     )
 }

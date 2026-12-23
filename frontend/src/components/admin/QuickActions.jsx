@@ -1,4 +1,6 @@
 
+import { useNavigate } from 'react-router-dom'
+
 import {
     PlusCircle,
     ClipboardList,
@@ -8,36 +10,40 @@ import {
 
 import styles from './QuickActions.module.css'
 
-// Available shortcuts in the admin dashboard.
 const actions = [
     {
         id: 1,
         title: 'Add Menu Item',
         description: 'Create a new food item',
         icon: PlusCircle,
+        path: '/admin/menu',
     },
     {
         id: 2,
         title: 'Manage Orders',
         description: 'View and update orders',
         icon: ClipboardList,
+        path: '/admin/orders',
     },
     {
         id: 3,
         title: 'Generate QR Code',
         description: 'Create table QR codes',
         icon: QrCode,
+        path: '/admin/tables',
     },
     {
         id: 4,
         title: 'Manage Tables',
         description: 'View restaurant tables',
         icon: Grid2X2,
+        path: '/admin/tables',
     },
 ]
 
-// Displays quick navigation shortcuts.
 function QuickActions() {
+    const navigate = useNavigate()
+
     return (
         <div className={styles.actionsCard}>
             <div className={styles.actionsHeader}>
@@ -48,7 +54,7 @@ function QuickActions() {
             </div>
 
             <div className={styles.actionsGrid}>
-                {actions.map((action) => {
+                {actions.map(action => {
                     const Icon = action.icon
 
                     return (
@@ -56,6 +62,7 @@ function QuickActions() {
                             type="button"
                             className={styles.actionButton}
                             key={action.id}
+                            onClick={() => navigate(action.path)}
                         >
                             <div className={styles.actionIcon}>
                                 <Icon size={21} strokeWidth={1.8} />
