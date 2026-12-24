@@ -1,9 +1,11 @@
 
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
+
 import useAuth from '../../hooks/useAuth'
 import styles from './AdminLayout.module.css'
 
-// Navigation groups for the admin sidebar.
 const navigationGroups = [
     {
         title: 'MAIN MENU',
@@ -26,11 +28,14 @@ const navigationGroups = [
     },
 ]
 
-// Shared layout for all admin pages.
 function AdminLayout() {
     const { user, logout } = useAuth()
+    const [menuOpen, setMenuOpen] = useState(false)
 
-    // Handle logout.
+    function closeMenu() {
+        setMenuOpen(false)
+    }
+
     async function handleLogout() {
         try {
             await logout()
@@ -42,22 +47,54 @@ function AdminLayout() {
 
     return (
         <div className={styles.layout}>
+
+            {/* Fixed mobile topbar */}
+            <div className={styles.mobileTopbar}>
+                <button
+                    type="button"
+                    className={styles.menuButton}
+                    onClick={() => setMenuOpen(prev => !prev)}
+                    aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+                    aria-expanded={menuOpen}
+                >
+                    {menuOpen ? <X size={24} /> : <Menu size={24} />}
+                </button>
+
+                <div className={styles.mobileBrand}>
+                    QR-restro
+                </div>
+            </div>
+
+            {/* Sidebar overlay */}
+            {menuOpen && (
+                <button
+                    type="button"
+                    className={styles.sidebarOverlay}
+                    onClick={closeMenu}
+                    aria-label="Close navigation menu"
+                />
+            )}
+
             {/* Sidebar */}
-            <aside className={styles.sidebar}>
+            <aside
+                className={`${styles.sidebar} ${menuOpen ? styles.sidebarOpen : ''
+                    }`}
+            >
                 <div className={styles.brand}>QR-restro</div>
 
-                {navigationGroups.map((group) => (
+                {navigationGroups.map(group => (
                     <div className={styles.navGroup} key={group.title}>
                         <p className={styles.sectionLabel}>
                             {group.title}
                         </p>
 
                         <nav className={styles.navigation}>
-                            {group.links.map((link) => (
+                            {group.links.map(link => (
                                 <NavLink
                                     key={link.path}
                                     to={link.path}
                                     end={link.path === '/admin'}
+                                    onClick={closeMenu}
                                     className={({ isActive }) =>
                                         `${styles.navItem} ${isActive ? styles.active : ''
                                         }`
@@ -70,7 +107,6 @@ function AdminLayout() {
                     </div>
                 ))}
 
-                {/* Logout */}
                 <button
                     className={styles.logoutButton}
                     onClick={handleLogout}
@@ -81,7 +117,6 @@ function AdminLayout() {
 
             {/* Main content */}
             <main className={styles.mainContent}>
-                {/* Common header */}
                 <header className={styles.header}>
                     <div>
                         <h1>QR-restro Admin</h1>
@@ -90,7 +125,6 @@ function AdminLayout() {
 
                     <div className={styles.adminInfo}>
                         <div className={styles.avatar}>A</div>
-
                         <div>
                             <strong>Administrator</strong>
                             <p>{user?.email}</p>
@@ -98,7 +132,6 @@ function AdminLayout() {
                     </div>
                 </header>
 
-                {/* Individual page content appears here */}
                 <div className={styles.pageContent}>
                     <Outlet />
                 </div>

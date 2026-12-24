@@ -1,11 +1,37 @@
-/* Main admin layout */
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
 .layout {
     display: flex;
     min-height: 100vh;
     background: #f8f7f2;
+    overflow-x: hidden;
 }
 
-/* Sidebar */
+/* ========================================
+   MOBILE TOPBAR
+======================================== */
+
+.mobileTopbar {
+    display: none;
+}
+
+.mobileBrand {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #293b2b;
+}
+
+.menuButton {
+    display: none;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
 .sidebar {
     width: 260px;
     min-width: 260px;
@@ -13,11 +39,11 @@
     padding: 35px 20px 25px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     background: #293b2b;
     color: #fff;
 }
 
-/* Brand */
 .brand {
     font-family: Georgia, serif;
     font-size: 32px;
@@ -26,7 +52,6 @@
     margin-bottom: 55px;
 }
 
-/* Navigation groups */
 .navGroup {
     margin-bottom: 35px;
 }
@@ -46,7 +71,6 @@
     gap: 7px;
 }
 
-/* Navigation links */
 .navItem {
     display: block;
     padding: 14px 13px;
@@ -69,7 +93,10 @@
     font-weight: 600;
 }
 
-/* Logout button */
+/* ========================================
+   LOGOUT
+======================================== */
+
 .logoutButton {
     margin-top: auto;
     padding: 13px;
@@ -79,20 +106,21 @@
     color: #fff;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s ease;
 }
 
 .logoutButton:hover {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* Main content */
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
 .mainContent {
     flex: 1;
     min-width: 0;
 }
 
-/* Header */
 .header {
     min-height: 100px;
     padding: 25px 35px;
@@ -116,11 +144,11 @@
     margin-top: 6px;
 }
 
-/* Admin information */
 .adminInfo {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
 }
 
 .avatar {
@@ -133,6 +161,7 @@
     background: #e9ede5;
     color: #405641;
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .adminInfo strong {
@@ -144,14 +173,17 @@
     color: #85877e;
     font-size: 11px;
     margin-top: 4px;
+    overflow-wrap: anywhere;
 }
 
-/* Page content */
 .pageContent {
     padding: 30px 35px;
 }
 
-/* Tablet responsive */
+/* ========================================
+   TABLET
+======================================== */
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;
@@ -172,47 +204,186 @@
     }
 }
 
-/* Mobile responsive */
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+.sidebarOverlay {
+    display: none;
+}
+
 @media (max-width: 650px) {
+
     .layout {
-        flex-direction: column;
-    }
-
-    .sidebar {
+        display: block;
         width: 100%;
-        min-width: 0;
-        min-height: auto;
-        padding: 20px;
+        min-height: 100vh;
     }
 
-    .brand {
-        margin-bottom: 25px;
+    /* Fixed topbar */
+    .mobileTopbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1300;
+
+        width: 100%;
+        height: 64px;
+        padding: 0 16px;
+        box-sizing: border-box;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+
+        background: #fff;
+        border-bottom: 1px solid #eae8df;
+    }
+
+    /* Hamburger on far left */
+    .menuButton {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: none;
+        border-radius: 8px;
+        background: #e9ede5;
+        color: #293b2b;
+        cursor: pointer;
+    }
+
+    .mobileBrand {
+        font-size: 23px;
+    }
+
+    /* Content below fixed topbar */
+    .mainContent {
+        padding-top: 64px;
+    }
+
+    /* Hidden sidebar */
+    .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        bottom: 0;
+        z-index: 1200;
+
+        width: min(300px, 85vw);
+        min-width: 0;
+        min-height: 0;
+        height: calc(100vh - 64px);
+        height: calc(100dvh - 64px);
+
+        padding: 25px 18px;
+        overflow-y: auto;
+        box-sizing: border-box;
+
+        transform: translateX(-105%);
+        visibility: hidden;
+
+        transition:
+            transform 0.28s ease,
+            visibility 0.28s ease;
+
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebarOpen {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar .brand {
+        display: none;
     }
 
     .navGroup {
-        margin-bottom: 20px;
+        margin-bottom: 25px;
     }
 
     .navigation {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
     }
 
     .navItem {
-        font-size: 12px;
-        padding: 12px 9px;
+        font-size: 14px;
+        padding: 13px;
     }
 
     .logoutButton {
-        margin-top: 10px;
+        margin-top: 15px;
     }
 
+    /* Overlay behind sidebar */
+    .sidebarOverlay {
+        display: block;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1100;
+
+        width: 100%;
+        height: calc(100vh - 64px);
+        height: calc(100dvh - 64px);
+
+        padding: 0;
+        border: none;
+        background: rgba(0, 0, 0, 0.42);
+        cursor: pointer;
+    }
+
+    /* Mobile header */
     .header {
+        min-height: auto;
+        padding: 20px 16px;
         align-items: flex-start;
         flex-direction: column;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .adminInfo {
+        max-width: 100%;
     }
 
     .pageContent {
         padding: 20px 15px;
+    }
+}
+
+/* ========================================
+   EXTRA SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+    .mobileTopbar {
+        padding: 0 13px;
+    }
+
+    .mobileBrand {
+        font-size: 21px;
+    }
+
+    .header {
+        padding: 17px 13px;
+    }
+
+    .pageContent {
+        padding: 17px 12px;
     }
 }
