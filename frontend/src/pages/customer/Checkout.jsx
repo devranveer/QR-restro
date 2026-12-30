@@ -207,7 +207,6 @@ export default function Checkout() {
             ? new Date(order.created_at).toLocaleString('en-IN')
             : new Date().toLocaleString('en-IN')
 
-        // Never use the QR token as the table name.
         const invoiceTableName =
             order.table_name || 'Table details unavailable'
 
@@ -283,6 +282,22 @@ export default function Checkout() {
                     </p>
 
                     <div className={styles.successActions}>
+                        {/* Customer order tracking button */}
+                        <button
+                            type="button"
+                            className={styles.trackOrderButton}
+                            onClick={() =>
+                                navigate(
+                                    `/track-order/${encodeURIComponent(order.public_token)}` +
+                                    (tableCode
+                                        ? `?table=${encodeURIComponent(tableCode)}`
+                                        : '')
+                                )
+                            }
+                        >
+                            Track Your Order
+                        </button>
+
                         <button
                             type="button"
                             className={styles.invoiceButton}
@@ -294,9 +309,11 @@ export default function Checkout() {
                         <button
                             type="button"
                             className={styles.menuButton}
-                            onClick={() => navigate(
-                                `/menu?table=${encodeURIComponent(tableCode)}`
-                            )}
+                            onClick={() =>
+                                navigate(
+                                    `/menu?table=${encodeURIComponent(tableCode)}`
+                                )
+                            }
                         >
                             Back to Menu
                         </button>
@@ -404,9 +421,11 @@ export default function Checkout() {
 
                     <button
                         type="button"
-                        onClick={() => navigate(
-                            `/menu?table=${encodeURIComponent(tableCode || '')}`
-                        )}
+                        onClick={() =>
+                            navigate(
+                                `/menu?table=${encodeURIComponent(tableCode || '')}`
+                            )
+                        }
                     >
                         Explore Menu
                     </button>

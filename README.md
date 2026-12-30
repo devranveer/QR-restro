@@ -9,7 +9,7 @@ Customers scan a table-specific QR code, browse the outlet menu, add items to a 
 - **Multi-outlet management** — add and edit outlets, switch the active outlet from the header, and manage each outlet's menu, tables, orders, and settings independently.
 - **One admin panel** — a single login manages all outlets. The selected outlet is stored in the browser and sent to the API as `X-Outlet-ID`.
 - **Kitchen dashboard** (`/admin/kitchen`) — table-based live queue with status counts, filters, automatic refresh every 10 seconds, new-order sound alerts, and the workflow:
-  `NEW → ACCEPTED → PREPARING → COMPLETED`
+  `NEW → ACCEPTED → PREPARING → READY → COMPLETED`
 - **Orders** — view order details, filter/search, and update statuses.
 - **Menu management** — nested categories and menu items with veg/non-veg and availability flags.
 - **Tables & QR codes** — generate tables, download QR codes, copy/open customer menu links.
@@ -196,14 +196,17 @@ npm run build
 | Tables | `/admin/tables` |
 | Admin orders | `GET /admin/orders`, `PATCH /admin/orders/{id}/status` |
 | Public menu | `GET /public/t/{public_code}` |
-| Public orders | `POST /public/orders` |
+| Public orders | `POST /public/orders`, `GET /public/orders/track/{public_token}` |
 
 ## Kitchen workflow
 
 1. Customer places an order → status `NEW`, appears in the Kitchen Dashboard active queue with a sound alert.
 2. Chef clicks **Accept Order** → `ACCEPTED`.
 3. Chef clicks **Start Preparing** → `PREPARING`.
-4. Chef clicks **Mark Completed** → `COMPLETED` (moves out of the active queue to the Completed filter).
+4. Chef clicks **Mark Ready** → `READY`.
+5. Chef clicks **Mark Completed** → `COMPLETED` (moves out of the active queue to the Completed filter).
+
+Customers can follow these status changes live on their **Track Your Order** page (`/track-order/:trackingToken`), which is linked from the order success screen and refreshes automatically.
 
 ## Deployment
 

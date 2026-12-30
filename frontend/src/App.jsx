@@ -23,6 +23,7 @@ import AdminLayout from './components/admin/AdminLayout'
 import Menu from './pages/customer/Menu'
 import Cart from './pages/customer/Cart'
 import Checkout from './pages/customer/Checkout'
+import OrderTracking from './pages/customer/OrderTracking'
 
 function App() {
     return (
@@ -32,6 +33,12 @@ function App() {
                 <Route path="/menu" element={<Menu />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
+
+                {/* Customer order tracking */}
+                <Route
+                    path="/track-order/:trackingToken"
+                    element={<OrderTracking />}
+                />
 
                 {/* Admin login */}
                 <Route path="/login" element={<Login />} />

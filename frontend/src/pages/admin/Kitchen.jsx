@@ -67,7 +67,11 @@ function nextAction(status) {
         return { label: 'Start Preparing', nextStatus: 'PREPARING' }
     }
 
-    if (status === 'PREPARING' || status === 'READY') {
+    if (status === 'PREPARING') {
+        return { label: 'Mark Ready', nextStatus: 'READY' }
+    }
+
+    if (status === 'READY') {
         return { label: 'Mark Completed', nextStatus: 'COMPLETED' }
     }
 
@@ -292,8 +296,8 @@ function Kitchen() {
                         )}
                     </div>
                     <p>
-                        Live kitchen queue — accept orders, start preparing
-                        and mark them complete.
+                        Live kitchen queue — accept orders, start preparing,
+                        mark them ready and complete.
                     </p>
                 </div>
 

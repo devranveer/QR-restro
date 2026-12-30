@@ -1,4 +1,3 @@
-
 import secrets
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -231,4 +230,40 @@ def build_order_response(
         "total_amount": order.total_amount,
         "created_at": order.created_at,
         "items": items,
+    }
+
+
+def build_order_tracking_response(
+    db: Session,
+    order: Order,
+) -> dict:
+    """Return only the customer-safe details needed for order tracking."""
+
+    table = db.get(
+        RestaurantTable,
+        order.table_id,
+    )
+
+    items = db.scalars(
+        select(OrderItem)
+        .where(OrderItem.order_id == order.id)
+        .order_by(OrderItem.id)
+    ).all()
+
+    return {
+        "order_no": order.order_no,
+        "order_date": order.order_date,
+        "table_name": table.table_name if table else "Unknown",
+        "table_code": table.public_code if table else None,
+        "status": order.status,
+        "payment_status": order.payment_status,
+        "total_amount": order.total_amount,
+        "created_at": order.created_at,
+        "items": [
+            {
+                "item_name": item.item_name,
+                "quantity": item.quantity,
+            }
+            for item in items
+        ],
     }

@@ -60,3 +60,26 @@ class PublicOrderResponse(BaseModel):
     created_at: datetime
 
     items: list[PublicOrderItemResponse]
+
+
+# Limited item information for public order tracking.
+class PublicOrderTrackingItemResponse(BaseModel):
+    item_name: str
+    quantity: int
+
+
+# Customer-facing order tracking response.
+class PublicOrderTrackingResponse(BaseModel):
+    order_no: int
+    order_date: date
+
+    table_name: str
+    table_code: str | None = None
+
+    status: str
+    payment_status: str
+
+    total_amount: Decimal
+    created_at: datetime
+
+    items: list[PublicOrderTrackingItemResponse]
