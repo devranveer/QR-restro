@@ -244,13 +244,13 @@ function AdminDashboard() {
 
             {/* Update messages */}
             {error && (
-                <p role="alert" style={{ color: '#dc2626' }}>
+                <p role="alert" className={styles.errorText}>
                     {error}
                 </p>
             )}
 
             {success && (
-                <p role="status" style={{ color: '#356b3b' }}>
+                <p role="status" className={styles.successText}>
                     {success}
                 </p>
             )}
@@ -348,22 +348,7 @@ function AdminDashboard() {
                                                     )
                                                 }
                                                 aria-label={`Update status for order ${formatOrderId(order)}`}
-                                                style={{
-                                                    border: '1px solid #e2e5dc',
-                                                    background: '#fffefa',
-                                                    color: '#293b2b',
-                                                    borderRadius: '7px',
-                                                    padding: '8px 10px',
-                                                    font: 'inherit',
-                                                    fontSize: '13px',
-                                                    cursor: updatingOrder === order.id
-                                                        ? 'wait'
-                                                        : 'pointer',
-                                                    opacity: updatingOrder === order.id
-                                                        ? 0.6
-                                                        : 1,
-                                                    maxWidth: '145px',
-                                                }}
+                                                className={styles.statusSelect}
                                             >
                                                 {ORDER_STATUSES.map(status => (
                                                     <option

@@ -149,7 +149,7 @@ function Login() {
 
                     {/* Backend authentication error */}
                     {error && (
-                        <p role="alert" style={{ color: '#c0392b', marginBottom: '16px' }}>
+                        <p role="alert" className={styles.errorMessage}>
                             {error}
                         </p>
                     )}

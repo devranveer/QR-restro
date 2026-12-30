@@ -58,7 +58,29 @@ function MenuItems() {
     }
 
     useEffect(() => {
-        loadData()
+        let active = true
+
+        Promise.all([getMenuItems(), getCategories()])
+            .then(([itemsData, categoriesData]) => {
+                if (!active) return
+                setItems(itemsData)
+                setCategories(categoriesData)
+            })
+            .catch((err) => {
+                if (active) {
+                    setError(
+                        err.response?.data?.detail ||
+                        'Unable to load menu items.'
+                    )
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false)
+            })
+
+        return () => {
+            active = false
+        }
     }, [])
 
     function openCreateForm() {

@@ -5,7 +5,7 @@
 .layout {
     display: flex;
     min-height: 100vh;
-    background: #f8f7f2;
+    background: transparent;
     overflow-x: hidden;
 }
 
@@ -18,10 +18,11 @@
 }
 
 .mobileBrand {
-    font-family: Georgia, serif;
-    font-size: 25px;
+    font-family: var(--font-display);
+    font-size: 24px;
     font-weight: 700;
-    color: #293b2b;
+    color: var(--forest);
+    letter-spacing: -0.02em;
 }
 
 .menuButton {
@@ -33,64 +34,147 @@
 ======================================== */
 
 .sidebar {
-    width: 260px;
-    min-width: 260px;
-    min-height: 100vh;
-    padding: 35px 20px 25px;
+    width: 268px;
+    min-width: 268px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 30px 18px 22px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
-    background: #293b2b;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(199, 162, 90, 0.18), transparent 17rem),
+        linear-gradient(180deg, #203226 0%, #17261c 52%, #111c15 100%);
     color: #fff;
+    overflow-y: auto;
+    border-right: 1px solid rgba(199, 162, 90, 0.16);
 }
 
 .brand {
-    font-family: Georgia, serif;
-    font-size: 32px;
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 31px;
     font-weight: 700;
-    padding: 0 12px;
-    margin-bottom: 55px;
+    letter-spacing: -0.02em;
+    padding: 0 10px 18px;
+    margin-bottom: 20px;
+    color: #fbf7ec;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.brand::after {
+    content: 'RESTAURANT SUITE';
+    display: block;
+    margin-top: 7px;
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+    color: var(--gold);
+}
+
+.sidebarOutlet {
+    position: relative;
+    margin: 0 4px 26px;
+    padding: 13px 14px 13px 16px;
+    border: 1px solid rgba(199, 162, 90, 0.22);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+.sidebarOutlet::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, #e2c27e, #a8833f);
+}
+
+.sidebarOutlet span {
+    display: block;
+    margin-bottom: 5px;
+    color: #c9b586;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.sidebarOutlet strong {
+    display: block;
+    color: #fffaf0;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .navGroup {
-    margin-bottom: 35px;
+    margin-bottom: 26px;
 }
 
 .sectionLabel {
-    color: #aebdaf;
-    font-size: 12px;
+    color: rgba(226, 211, 173, 0.58);
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.1px;
     padding: 0 12px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .navigation {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 4px;
 }
 
 .navItem {
+    position: relative;
     display: block;
-    padding: 14px 13px;
+    padding: 11px 13px;
     border-radius: 9px;
-    color: #d7e0d7;
+    color: #cfdacd;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
-    transition: background 0.2s ease, color 0.2s ease;
+    letter-spacing: 0.1px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.navItem::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 3px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    background: var(--gold);
+    transform: translateY(-50%);
+    transition: height 0.2s ease;
 }
 
 .navItem:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.07);
     color: #fff;
+    transform: translateX(2px);
 }
 
 .active {
-    background: #405a43;
-    color: #fff;
+    background: linear-gradient(90deg, rgba(199, 162, 90, 0.2), rgba(255, 255, 255, 0.07));
+    color: #fffaf0;
     font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(199, 162, 90, 0.18);
+}
+
+.active::before {
+    height: 22px;
 }
 
 /* ========================================
@@ -99,17 +183,21 @@
 
 .logoutButton {
     margin-top: auto;
-    padding: 13px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    background: transparent;
-    color: #fff;
-    font-size: 14px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #e7eee4;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .logoutButton:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(199, 162, 90, 0.14);
+    border-color: rgba(199, 162, 90, 0.35);
+    color: #fff;
 }
 
 /* ========================================
@@ -122,85 +210,180 @@
 }
 
 .header {
-    min-height: 100px;
-    padding: 25px 35px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 88px;
+    padding: 18px 34px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: #fff;
-    border-bottom: 1px solid #eae8df;
+    background: rgba(255, 253, 249, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
 }
 
 .header h1 {
-    font-family: Georgia, serif;
+    font-family: var(--font-display);
     font-size: 25px;
-    color: #293b2b;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    white-space: nowrap;
 }
 
-.header>div:first-child p {
-    color: #85877e;
-    font-size: 13px;
-    margin-top: 6px;
+.header > div:first-child p {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 4px;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-width: 0;
+}
+
+.outletSwitcher {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.outletSwitcher label {
+    color: var(--gold-deep);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.outletSelect {
+    min-width: 180px;
+    max-width: 230px;
+    padding: 9px 30px 9px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(22, 35, 24, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.outletSelect:hover {
+    border-color: rgba(199, 162, 90, 0.55);
+}
+
+.outletSelect:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(199, 162, 90, 0.18);
+}
+
+.outletSelect:disabled {
+    opacity: 0.65;
+    cursor: default;
 }
 
 .adminInfo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
     min-width: 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
 }
 
 .avatar {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    background: #e9ede5;
-    color: #405641;
+    background: linear-gradient(135deg, #d9ba78, #a8833f);
+    color: #1b261c;
+    font-family: var(--font-display);
+    font-size: 17px;
     font-weight: 700;
     flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(199, 162, 90, 0.16);
 }
 
 .adminInfo strong {
-    color: #293b2b;
-    font-size: 13px;
+    color: var(--forest);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.adminInfo > div:last-child {
+    min-width: 0;
 }
 
 .adminInfo p {
-    color: #85877e;
+    color: var(--muted);
     font-size: 11px;
-    margin-top: 4px;
-    overflow-wrap: anywhere;
+    margin-top: 3px;
+    max-width: 185px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pageContent {
-    padding: 30px 35px;
+    padding: 32px 34px 42px;
+}
+
+.outletLoading {
+    padding: 48px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
 }
 
 /* ========================================
    TABLET
 ======================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
     .sidebar {
-        width: 220px;
-        min-width: 220px;
-        padding: 25px 15px;
+        width: 238px;
+        min-width: 238px;
+        padding: 26px 14px 20px;
     }
 
     .brand {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .header {
-        padding: 20px;
+        padding: 16px 22px;
     }
 
     .pageContent {
-        padding: 25px 20px;
+        padding: 26px 22px 36px;
+    }
+}
+
+@media (max-width: 900px) {
+    .headerRight {
+        gap: 14px;
+    }
+
+    .adminInfo {
+        padding-left: 14px;
+    }
+
+    .outletSelect {
+        min-width: 150px;
+        max-width: 180px;
     }
 }
 
@@ -236,31 +419,31 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: 15px;
+        gap: 14px;
 
-        background: #fff;
-        border-bottom: 1px solid #eae8df;
+        background: rgba(255, 253, 249, 0.94);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
     }
 
-    /* Hamburger on far left */
     .menuButton {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         flex-shrink: 0;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        border: none;
-        border-radius: 8px;
-        background: #e9ede5;
-        color: #293b2b;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface-2);
+        color: var(--forest);
         cursor: pointer;
     }
 
     .mobileBrand {
-        font-size: 23px;
+        font-size: 22px;
     }
 
     /* Content below fixed topbar */
@@ -278,11 +461,10 @@
 
         width: min(300px, 85vw);
         min-width: 0;
-        min-height: 0;
         height: calc(100vh - 64px);
         height: calc(100dvh - 64px);
 
-        padding: 25px 18px;
+        padding: 22px 16px;
         overflow-y: auto;
         box-sizing: border-box;
 
@@ -293,7 +475,7 @@
             transform 0.28s ease,
             visibility 0.28s ease;
 
-        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+        box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
     }
 
     .sidebarOpen {
@@ -306,18 +488,18 @@
     }
 
     .navGroup {
-        margin-bottom: 25px;
+        margin-bottom: 22px;
     }
 
     .navigation {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 5px;
     }
 
     .navItem {
-        font-size: 14px;
-        padding: 13px;
+        font-size: 13.5px;
+        padding: 11px 12px;
     }
 
     .logoutButton {
@@ -333,36 +515,53 @@
         right: 0;
         bottom: 0;
         z-index: 1100;
-
-        width: 100%;
-        height: calc(100vh - 64px);
-        height: calc(100dvh - 64px);
-
         padding: 0;
         border: none;
-        background: rgba(0, 0, 0, 0.42);
+        background: rgba(11, 20, 13, 0.5);
         cursor: pointer;
     }
 
     /* Mobile header */
     .header {
+        position: static;
         min-height: auto;
-        padding: 20px 16px;
+        padding: 18px 16px;
         align-items: flex-start;
         flex-direction: column;
-        gap: 15px;
+        gap: 14px;
     }
 
     .header h1 {
         font-size: 22px;
     }
 
+    .headerRight {
+        width: 100%;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .outletSwitcher {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .outletSelect {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
     .adminInfo {
         max-width: 100%;
+        padding-left: 0;
+        border-left: none;
     }
 
     .pageContent {
-        padding: 20px 15px;
+        padding: 20px 15px 30px;
     }
 }
 
@@ -376,14 +575,14 @@
     }
 
     .mobileBrand {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .header {
-        padding: 17px 13px;
+        padding: 16px 13px;
     }
 
     .pageContent {
-        padding: 17px 12px;
+        padding: 17px 12px 26px;
     }
 }

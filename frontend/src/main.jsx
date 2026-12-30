@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
+import { OutletProvider } from './context/OutletContext'
 import { CartProvider } from './context/CartContext'
 
 import './index.css'
@@ -11,9 +12,11 @@ import './index.css'
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <AuthProvider>
-            <CartProvider>
-                <App />
-            </CartProvider>
+            <OutletProvider>
+                <CartProvider>
+                    <App />
+                </CartProvider>
+            </OutletProvider>
         </AuthProvider>
     </StrictMode>,
 )

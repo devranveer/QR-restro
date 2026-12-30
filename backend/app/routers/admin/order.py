@@ -2,11 +2,11 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.auth import get_current_admin
+from app.core.outlet import resolve_restaurant_id
 from app.database.connection import get_db
 from app.models.restaurant import Restaurant
 from app.schemas.order import OrderResponse, OrderStatusUpdate
@@ -25,17 +25,7 @@ router = APIRouter(
 
 
 def get_restaurant_id(db: Session) -> UUID:
-    restaurant_ids = db.scalars(
-        select(Restaurant.id).limit(2)
-    ).all()
-
-    if len(restaurant_ids) != 1:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Restaurant setup is incomplete or invalid.",
-        )
-
-    return restaurant_ids[0]
+    return resolve_restaurant_id(db)
 
 
 @router.get(

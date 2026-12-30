@@ -1,7 +1,7 @@
 
 import { useContext } from 'react'
 
-import { AuthContext } from '../context/AuthContext'
+import { AuthContext } from '../context/authContextObject'
 
 // Custom hook to access authentication data and functions
 // from any component inside AuthProvider.

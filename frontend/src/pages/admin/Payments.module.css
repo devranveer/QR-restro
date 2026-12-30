@@ -1,70 +1,108 @@
 .page {
-    padding: 28px;
-    color: #293b2b;
+    padding: 0;
+    color: var(--ink);
     min-width: 0;
 }
 
+/* ========================================
+   HEADER
+======================================== */
+
 .pageHeader {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .pageHeader h2 {
     margin: 0 0 7px;
-    font-size: 26px;
+    font-family: var(--font-display);
+    font-size: 29px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
 }
 
 .pageHeader p,
 .sectionHeader p {
     margin: 0;
-    color: #858b80;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-/* Summary cards */
+/* ========================================
+   SUMMARY CARDS
+======================================== */
 
 .summaryGrid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 28px;
+    gap: 14px;
+    margin-bottom: 22px;
 }
 
 .summaryCard {
-    background: #fff;
-    border: 1px solid #e9e9df;
-    border-radius: 14px;
-    padding: 22px;
+    position: relative;
+    background: linear-gradient(180deg, #fffefb, #faf7ef);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 18px 19px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summaryCard::after {
+    content: '';
+    position: absolute;
+    right: -18px;
+    top: -18px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(199, 162, 90, 0.16), transparent 70%);
+}
+
+.summaryCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
 }
 
 .summaryCard span {
-    color: #858b80;
-    font-size: 13px;
-    font-weight: 500;
+    color: #8a8373;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .summaryCard strong {
-    font-size: 23px;
+    font-family: var(--font-display);
+    font-size: 27px;
     font-weight: 700;
-    color: #293b2b;
+    line-height: 1.1;
+    color: var(--forest);
     overflow-wrap: anywhere;
 }
 
-/* Payment records */
+/* ========================================
+   PAYMENT RECORDS
+======================================== */
 
 .ordersSection {
-    background: #fff;
-    border: 1px solid #e9e9df;
-    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
     padding: 22px;
     min-width: 0;
+    box-shadow: var(--shadow-sm);
 }
 
 .sectionHeader {
@@ -72,13 +110,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .sectionHeader h3 {
-    margin: 0 0 7px;
-    font-size: 18px;
-    color: #293b2b;
+    margin: 0 0 5px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--forest);
 }
 
 .filterControls {
@@ -90,13 +130,18 @@
 .searchInput,
 .filterControls select {
     height: 42px;
-    border: 1px solid #dedfd5;
-    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
     padding: 0 12px;
-    background: #fff;
-    color: #293b2b;
-    font-size: 13px;
+    background: #fffefb;
+    color: var(--forest);
+    font-size: 12.5px;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput::placeholder {
+    color: #a3a89d;
 }
 
 .searchInput {
@@ -105,15 +150,13 @@
 
 .searchInput:focus,
 .filterControls select:focus {
-    border-color: #536d50;
-    box-shadow: 0 0 0 3px rgba(83, 109, 80, 0.1);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(199, 162, 90, 0.15);
 }
 
 .filterControls select {
     cursor: pointer;
 }
-
-/* Table */
 
 .tableWrapper {
     width: 100%;
@@ -128,23 +171,36 @@
 }
 
 .table th {
-    background: #f7f7f1;
-    color: #777e72;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 14px 12px;
-    border-bottom: 1px solid #e9e9df;
+    background: var(--surface-3);
+    color: #7d7768;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 11px 12px;
+}
+
+.table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.table th:last-child {
+    border-radius: 0 8px 8px 0;
 }
 
 .table td {
-    padding: 15px 12px;
-    font-size: 13px;
-    border-bottom: 1px solid #eeeeea;
-    color: #39483a;
+    padding: 14px 12px;
+    font-size: 12.5px;
+    border-bottom: 1px solid rgba(31, 49, 35, 0.07);
+    color: #354237;
+}
+
+.table tbody tr {
+    transition: background 0.18s ease;
 }
 
 .table tbody tr:hover {
-    background: #fafaf6;
+    background: rgba(241, 228, 198, 0.2);
 }
 
 .table tbody tr:last-child td {
@@ -155,20 +211,20 @@
 
 .status {
     display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 10.5px;
     font-weight: 700;
 }
 
 .paid {
-    color: #267447;
-    background: #e7f5eb;
+    color: #256c3d;
+    background: #e6f5ea;
 }
 
 .pending {
-    color: #a36b12;
-    background: #fff4dc;
+    color: #956508;
+    background: #fdf3df;
 }
 
 .failed {
@@ -176,7 +232,7 @@
     background: #fdebea;
 }
 
-/* Invoice buttons */
+/* Invoice actions */
 
 .invoiceActions {
     display: flex;
@@ -186,31 +242,34 @@
 
 .printButton,
 .downloadButton {
-    border: none;
-    border-radius: 7px;
-    padding: 8px 11px;
+    border-radius: 8px;
+    padding: 7px 11px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .printButton {
-    color: #293b2b;
-    background: #edf0e9;
+    color: #405641;
+    background: #fffefb;
+    border: 1px solid var(--line-strong);
 }
 
 .printButton:hover {
-    background: #dfe5d9;
+    background: var(--surface-3);
+    border-color: rgba(199, 162, 90, 0.5);
 }
 
 .downloadButton {
-    color: #fff;
-    background: #293b2b;
+    color: #fffaf0;
+    background: linear-gradient(135deg, #2f4a36, #1f3123);
+    border: 1px solid rgba(199, 162, 90, 0.3);
 }
 
 .downloadButton:hover {
-    background: #405b42;
+    transform: translateY(-1px);
+    filter: brightness(1.06);
 }
 
 /* Empty and error states */
@@ -218,19 +277,22 @@
 .emptyState {
     padding: 45px 15px;
     text-align: center;
-    color: #858b80;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13.5px;
 }
 
 .error {
-    padding: 14px;
-    border-radius: 8px;
-    background: #fdebea;
-    color: #b83b36;
+    padding: 13px 15px;
+    border-radius: 11px;
+    background: #fef3f2;
+    border: 1px solid #fecdca;
+    color: #b42318;
     font-size: 13px;
 }
 
-/* Invoice */
+/* ========================================
+   PRINTABLE INVOICE
+======================================== */
 
 .invoicePrint {
     display: none;
@@ -241,7 +303,7 @@
 
 .invoiceHeader {
     text-align: center;
-    border-bottom: 2px solid #293b2b;
+    border-bottom: 2px solid #1f3123;
     padding-bottom: 18px;
     margin-bottom: 25px;
 }
@@ -249,7 +311,7 @@
 .invoiceHeader h1 {
     margin: 0 0 8px;
     font-size: 27px;
-    color: #293b2b;
+    color: #1f3123;
 }
 
 .invoiceHeader p {
@@ -314,7 +376,7 @@
 }
 
 .invoiceGrandTotal {
-    border-top: 2px solid #293b2b;
+    border-top: 2px solid #1f3123;
     padding-top: 12px;
     font-size: 16px !important;
 }
@@ -336,7 +398,9 @@
     font-size: 11px;
 }
 
-/* Responsive */
+/* ========================================
+   RESPONSIVE
+======================================== */
 
 @media (max-width: 1000px) {
     .summaryGrid {
@@ -359,12 +423,8 @@
 }
 
 @media (max-width: 600px) {
-    .page {
-        padding: 16px;
-    }
-
     .pageHeader h2 {
-        font-size: 22px;
+        font-size: 24px;
     }
 
     .summaryGrid {
@@ -377,11 +437,12 @@
     }
 
     .summaryCard strong {
-        font-size: 17px;
+        font-size: 19px;
     }
 
     .ordersSection {
         padding: 15px;
+        border-radius: 15px;
     }
 
     .filterControls {
@@ -401,7 +462,6 @@
 }
 
 /* Print only the invoice */
-
 @media print {
     @page {
         size: A4;

@@ -4,6 +4,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 import useAuth from '../../hooks/useAuth'
+import useOutlet from '../../hooks/useOutlet'
 import styles from './AdminLayout.module.css'
 
 const navigationGroups = [
@@ -11,7 +12,9 @@ const navigationGroups = [
         title: 'MAIN MENU',
         links: [
             { name: 'Overview', path: '/admin' },
+            { name: 'Outlets', path: '/admin/outlets' },
             { name: 'Orders', path: '/admin/orders' },
+            { name: 'Kitchen Dashboard', path: '/admin/kitchen' },
             { name: 'Menu Management', path: '/admin/menu' },
             { name: 'Categories', path: '/admin/categories' },
             { name: 'Tables & QR Codes', path: '/admin/tables' },
@@ -30,6 +33,13 @@ const navigationGroups = [
 
 function AdminLayout() {
     const { user, logout } = useAuth()
+    const {
+        outlets,
+        selectedOutletId,
+        selectedOutlet,
+        loading: outletsLoading,
+        selectOutlet,
+    } = useOutlet()
     const [menuOpen, setMenuOpen] = useState(false)
 
     function closeMenu() {
@@ -39,9 +49,10 @@ function AdminLayout() {
     async function handleLogout() {
         try {
             await logout()
-            window.location.href = '/login'
         } catch (error) {
             console.error('Logout failed:', error)
+        } finally {
+            window.location.href = '/login'
         }
     }
 
@@ -82,6 +93,13 @@ function AdminLayout() {
             >
                 <div className={styles.brand}>QR-restro</div>
 
+                {selectedOutlet && (
+                    <div className={styles.sidebarOutlet}>
+                        <span>Active outlet</span>
+                        <strong>{selectedOutlet.name}</strong>
+                    </div>
+                )}
+
                 {navigationGroups.map(group => (
                     <div className={styles.navGroup} key={group.title}>
                         <p className={styles.sectionLabel}>
@@ -120,20 +138,55 @@ function AdminLayout() {
                 <header className={styles.header}>
                     <div>
                         <h1>QR-restro Admin</h1>
-                        <p>Manage your restaurant from one place.</p>
+                        <p>Manage every outlet from one place.</p>
                     </div>
 
-                    <div className={styles.adminInfo}>
-                        <div className={styles.avatar}>A</div>
-                        <div>
-                            <strong>Administrator</strong>
-                            <p>{user?.email}</p>
+                    <div className={styles.headerRight}>
+                        <div className={styles.outletSwitcher}>
+                            <label htmlFor="outlet-select">
+                                Current Outlet
+                            </label>
+                            <select
+                                id="outlet-select"
+                                className={styles.outletSelect}
+                                value={selectedOutletId}
+                                onChange={(event) =>
+                                    selectOutlet(event.target.value)
+                                }
+                                disabled={outletsLoading || outlets.length === 0}
+                            >
+                                {outlets.length === 0 && (
+                                    <option value="">No outlets</option>
+                                )}
+                                {outlets.map((outlet) => (
+                                    <option key={outlet.id} value={outlet.id}>
+                                        {outlet.name}
+                                        {outlet.is_active ? '' : ' (Paused)'}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className={styles.adminInfo}>
+                            <div className={styles.avatar}>A</div>
+                            <div>
+                                <strong>Administrator</strong>
+                                <p>{user?.email}</p>
+                            </div>
                         </div>
                     </div>
                 </header>
 
                 <div className={styles.pageContent}>
-                    <Outlet />
+                    {selectedOutletId ? (
+                        <Outlet key={selectedOutletId} />
+                    ) : (
+                        <div className={styles.outletLoading}>
+                            {outletsLoading
+                                ? 'Loading outlets...'
+                                : 'No outlet is available yet.'}
+                        </div>
+                    )}
                 </div>
             </main>
         </div>

@@ -6,11 +6,14 @@ import Login from './pages/admin/Login'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import Tables from './pages/admin/Tables'
 import Orders from './pages/admin/Orders'
+import Kitchen from './pages/admin/Kitchen'
 import Categories from './pages/admin/Categories'
 import MenuItems from './pages/admin/MenuItems'
 import Customers from './pages/admin/Customers'
 import Payments from './pages/admin/Payments'
 import Analytics from './pages/admin/Analytics'
+import RestaurantSettings from './pages/admin/RestaurantSettings'
+import Outlets from './pages/admin/Outlets'
 
 // Admin components
 import ProtectedRoute from './routes'
@@ -20,16 +23,6 @@ import AdminLayout from './components/admin/AdminLayout'
 import Menu from './pages/customer/Menu'
 import Cart from './pages/customer/Cart'
 import Checkout from './pages/customer/Checkout'
-
-// Placeholder for sections under development.
-function AdminPlaceholder({ title }) {
-    return (
-        <section>
-            <h2>{title}</h2>
-            <p>This section is under development.</p>
-        </section>
-    )
-}
 
 function App() {
     return (
@@ -48,7 +41,9 @@ function App() {
                     <Route path="/admin" element={<AdminLayout />}>
                         <Route index element={<AdminDashboard />} />
 
+                        <Route path="outlets" element={<Outlets />} />
                         <Route path="orders" element={<Orders />} />
+                        <Route path="kitchen" element={<Kitchen />} />
                         <Route path="menu" element={<MenuItems />} />
                         <Route path="categories" element={<Categories />} />
                         <Route path="tables" element={<Tables />} />
@@ -63,9 +58,7 @@ function App() {
                         {/* Restaurant Settings */}
                         <Route
                             path="settings"
-                            element={
-                                <AdminPlaceholder title="Restaurant Settings" />
-                            }
+                            element={<RestaurantSettings />}
                         />
                     </Route>
                 </Route>

@@ -41,7 +41,27 @@ function Tables() {
     }
 
     useEffect(() => {
-        fetchTables()
+        let active = true
+
+        getTables()
+            .then((data) => {
+                if (active) setTables(data)
+            })
+            .catch((err) => {
+                if (active) {
+                    setError(
+                        err.response?.data?.detail ||
+                        'Unable to load restaurant tables.'
+                    )
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false)
+            })
+
+        return () => {
+            active = false
+        }
     }, [])
 
     // Generate customer menu URL.
@@ -377,16 +397,7 @@ function Tables() {
                                             event.target.select()
                                         }
                                         aria-label={`${table.table_name} customer menu URL`}
-                                        style={{
-                                            width: '100%',
-                                            marginTop: '10px',
-                                            padding: '8px',
-                                            boxSizing: 'border-box',
-                                            fontSize: '11px',
-                                            border: '1px solid #e9e9e1',
-                                            borderRadius: '6px',
-                                            background: '#fffefa',
-                                        }}
+                                        className={styles.urlInput}
                                     />
 
                                     <button

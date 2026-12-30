@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.auth import get_current_admin
+from app.core.outlet import resolve_restaurant_id
 from app.database.connection import get_db
 from app.models.restaurant import Restaurant
 from app.schemas.menu_item import (
@@ -33,17 +34,7 @@ router = APIRouter(
 
 
 def get_restaurant_id(db: Session) -> UUID:
-    restaurant_ids = db.scalars(
-        select(Restaurant.id).limit(2)
-    ).all()
-
-    if len(restaurant_ids) != 1:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Restaurant setup is incomplete or invalid.",
-        )
-
-    return restaurant_ids[0]
+    return resolve_restaurant_id(db)
 
 
 @router.post(

@@ -57,7 +57,29 @@ function Categories() {
     }
 
     useEffect(() => {
-        loadCategories()
+        let active = true
+
+        getCategories()
+            .then((data) => {
+                if (active) {
+                    setCategories(Array.isArray(data) ? data : [])
+                }
+            })
+            .catch((err) => {
+                if (active) {
+                    setError(
+                        err.response?.data?.detail ||
+                        'Unable to load categories.'
+                    )
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false)
+            })
+
+        return () => {
+            active = false
+        }
     }, [])
 
     const parentCategories = useMemo(

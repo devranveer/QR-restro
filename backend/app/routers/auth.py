@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
 from app.core.config import settings
 from app.core.auth import get_current_admin
@@ -10,8 +10,26 @@ from app.utils.jwt import create_access_token
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
+def cookie_options(request: Request) -> dict:
+    """Use cross-site HTTPS cookies in production, plain cookies locally."""
+
+    forwarded_proto = (
+        request.headers.get("x-forwarded-proto", "")
+        .split(",")[0]
+        .strip()
+        .lower()
+    )
+    is_https = request.url.scheme == "https" or forwarded_proto == "https"
+
+    return {
+        "httponly": True,
+        "secure": is_https,
+        "samesite": "none" if is_https else "lax",
+    }
+
+
 @router.post("/login")
-def login(data: LoginRequest, response: Response):
+def login(data: LoginRequest, response: Response, request: Request):
 
     if not verify_dev_admin(data.email, data.password):
         raise HTTPException(
@@ -24,11 +42,9 @@ def login(data: LoginRequest, response: Response):
     response.set_cookie(
         key="access_token",
         value=token,
-        httponly=True,
-        secure=True,
-        samesite="none",
         max_age=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         path="/",
+        **cookie_options(request),
     )
 
     return {
@@ -38,13 +54,11 @@ def login(data: LoginRequest, response: Response):
 
 
 @router.post("/logout")
-def logout(response: Response):
+def logout(response: Response, request: Request):
     response.delete_cookie(
         key="access_token",
-        httponly=True,
-        secure=True,
-        samesite="none",
         path="/",
+        **cookie_options(request),
     )
 
     return {"message": "Logout successful"}

@@ -1,42 +1,48 @@
 /* Main top-selling items card */
 .itemsCard {
-    background: #fff;
-    border: 1px solid #eae8df;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 25px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 26px;
     min-width: 0;
+    box-shadow: var(--shadow-sm);
 }
 
 /* Section heading */
 .itemsHeader {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     gap: 15px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .itemsHeader h2 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    color: #293b2b;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
 }
 
 .itemsHeader p {
-    color: #85877e;
+    color: var(--muted);
     font-size: 13px;
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 .periodLabel {
-    background: #e9ede5;
-    color: #405641;
-    padding: 9px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
+    background: linear-gradient(135deg, #f5ead3, #efe0bf);
+    color: #6f5726;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 162, 90, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
     white-space: nowrap;
+    text-transform: uppercase;
 }
 
 /* List of menu items */
@@ -49,9 +55,9 @@
 .itemRow {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 17px 0;
-    border-bottom: 1px solid #eeeDE6;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(31, 49, 35, 0.07);
 }
 
 .itemRow:last-child {
@@ -61,16 +67,17 @@
 
 /* Item ranking */
 .itemRank {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #e9ede5;
-    color: #405641;
-    border-radius: 9px;
-    font-size: 13px;
+    background: linear-gradient(135deg, #f5ead3, #ecdcb9);
+    color: #7a5c22;
+    border: 1px solid rgba(199, 162, 90, 0.28);
+    border-radius: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -81,15 +88,15 @@
 }
 
 .itemInfo h3 {
-    color: #293b2b;
-    font-size: 14px;
+    color: var(--forest);
+    font-size: 13.5px;
     font-weight: 600;
 }
 
 .itemInfo p {
-    color: #99998f;
-    font-size: 12px;
-    margin-top: 5px;
+    color: #969486;
+    font-size: 11.5px;
+    margin-top: 4px;
 }
 
 /* Order count and revenue */
@@ -97,18 +104,18 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 5px;
+    gap: 4px;
     text-align: right;
 }
 
 .itemStats strong {
-    color: #405641;
+    color: #355239;
     font-size: 13px;
 }
 
 .itemStats span {
-    color: #99998f;
-    font-size: 12px;
+    color: #969486;
+    font-size: 11.5px;
 }
 
 /* Mobile responsive styling */
@@ -116,10 +123,11 @@
     .itemsCard {
         padding: 16px;
         margin-top: 20px;
+        border-radius: 14px;
     }
 
     .itemsHeader h2 {
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .itemRow {
@@ -133,13 +141,10 @@
     }
 
     .itemInfo h3 {
-        font-size: 12px;
+        font-size: 12.5px;
     }
 
-    .itemStats strong {
-        font-size: 11px;
-    }
-
+    .itemStats strong,
     .itemStats span {
         font-size: 11px;
     }

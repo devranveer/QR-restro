@@ -87,7 +87,27 @@ function Orders() {
     }
 
     useEffect(() => {
-        fetchOrders()
+        let active = true
+
+        getOrders()
+            .then((data) => {
+                if (active) setOrders(data)
+            })
+            .catch((err) => {
+                if (active) {
+                    setError(
+                        err.response?.data?.detail ||
+                        'Unable to load orders.'
+                    )
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false)
+            })
+
+        return () => {
+            active = false
+        }
     }, [])
 
     async function handleStatusChange(orderId, newStatus) {

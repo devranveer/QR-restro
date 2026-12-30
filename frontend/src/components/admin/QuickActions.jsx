@@ -6,6 +6,8 @@ import {
     ClipboardList,
     QrCode,
     Grid2X2,
+    ChefHat,
+    Store,
 } from 'lucide-react'
 
 import styles from './QuickActions.module.css'
@@ -13,27 +15,41 @@ import styles from './QuickActions.module.css'
 const actions = [
     {
         id: 1,
-        title: 'Add Menu Item',
-        description: 'Create a new food item',
-        icon: PlusCircle,
-        path: '/admin/menu',
+        title: 'Kitchen Dashboard',
+        description: 'Manage live kitchen orders',
+        icon: ChefHat,
+        path: '/admin/kitchen',
     },
     {
         id: 2,
+        title: 'Manage Outlets',
+        description: 'Add or switch restaurant outlets',
+        icon: Store,
+        path: '/admin/outlets',
+    },
+    {
+        id: 3,
         title: 'Manage Orders',
         description: 'View and update orders',
         icon: ClipboardList,
         path: '/admin/orders',
     },
     {
-        id: 3,
+        id: 4,
         title: 'Generate QR Code',
         description: 'Create table QR codes',
         icon: QrCode,
         path: '/admin/tables',
     },
     {
-        id: 4,
+        id: 5,
+        title: 'Add Menu Item',
+        description: 'Create a new food item',
+        icon: PlusCircle,
+        path: '/admin/menu',
+    },
+    {
+        id: 6,
         title: 'Manage Tables',
         description: 'View restaurant tables',
         icon: Grid2X2,

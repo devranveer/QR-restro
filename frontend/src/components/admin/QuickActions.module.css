@@ -1,66 +1,71 @@
 /* Main quick actions card */
 .actionsCard {
-    background: #fff;
-    border: 1px solid #eae8df;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 25px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 26px;
+    box-shadow: var(--shadow-sm);
 }
 
 /* Section heading */
 .actionsHeader {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .actionsHeader h2 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    color: #293b2b;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
 }
 
 .actionsHeader p {
-    color: #85877e;
+    color: var(--muted);
     font-size: 13px;
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 /* Actions grid */
 .actionsGrid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
 }
 
 /* Individual action button */
 .actionButton {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 17px 14px;
-    background: #fafaf7;
-    border: 1px solid #eeeDE6;
-    border-radius: 10px;
+    gap: 12px;
+    padding: 14px 14px;
+    background: linear-gradient(180deg, #fdfbf5, #f8f4ea);
+    border: 1px solid var(--line);
+    border-radius: 12px;
     text-align: left;
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .actionButton:hover {
-    background: #f0f3ec;
-    border-color: #cbd6c7;
+    background: #fffefb;
+    border-color: rgba(199, 162, 90, 0.45);
+    box-shadow: 0 8px 20px rgba(22, 35, 24, 0.07);
     transform: translateY(-2px);
 }
 
 /* Action icon */
 .actionIcon {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #e9ede5;
-    color: #405641;
-    border-radius: 9px;
+    background: linear-gradient(135deg, #eaf0e6, #dde7d8);
+    color: #355239;
+    border-radius: 11px;
+    border: 1px solid rgba(53, 82, 57, 0.08);
 }
 
 /* Action text */
@@ -69,15 +74,16 @@
 }
 
 .actionInfo h3 {
-    color: #293b2b;
+    color: var(--forest);
     font-size: 13px;
     font-weight: 600;
 }
 
 .actionInfo p {
-    color: #99998f;
+    color: #969486;
     font-size: 11px;
-    margin-top: 5px;
+    margin-top: 4px;
+    line-height: 1.4;
 }
 
 /* Tablet layout */
@@ -92,14 +98,15 @@
     .actionsCard {
         padding: 16px;
         margin-top: 20px;
+        border-radius: 14px;
     }
 
     .actionsHeader h2 {
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .actionsGrid {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 9px;
     }
 }

@@ -5,18 +5,21 @@
 .content {
     width: 100%;
     min-width: 0;
-    padding-top: 35px;
-    color: #292d27;
+    padding-top: 4px;
+    color: var(--ink);
 }
 
 .content h2 {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 12px;
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    margin-bottom: 10px;
 }
 
 .emptyMessage {
-    color: #85877e;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.7;
 }
@@ -28,26 +31,29 @@
 .sectionHeader {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .sectionHeader p {
-    color: #85877e;
+    color: var(--muted);
     font-size: 13px;
-    margin-top: 7px;
+    margin-top: 6px;
     line-height: 1.5;
 }
 
 .dateLabel {
     flex-shrink: 0;
-    background: #e9ede5;
-    color: #405641;
-    padding: 9px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
+    background: linear-gradient(135deg, #f5ead3, #efe0bf);
+    color: #6f5726;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 162, 90, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 /* ========================================
@@ -62,38 +68,69 @@
 }
 
 .statCard {
+    position: relative;
     min-width: 0;
-    background: #fff;
-    border: 1px solid #eae8df;
-    border-radius: 12px;
-    padding: 23px 20px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: linear-gradient(180deg, #fffefb 0%, #fbf8f1 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 21px 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.statCard::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), rgba(199, 162, 90, 0.15));
+}
+
+.statCard:nth-child(2)::before {
+    background: linear-gradient(90deg, #4d6b4e, rgba(77, 107, 78, 0.12));
+}
+
+.statCard:nth-child(3)::before {
+    background: linear-gradient(90deg, #6f8fa8, rgba(111, 143, 168, 0.12));
+}
+
+.statCard:nth-child(4)::before {
+    background: linear-gradient(90deg, #b8864e, rgba(184, 134, 78, 0.12));
 }
 
 .statCard:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(41, 59, 43, 0.07);
+    border-color: rgba(199, 162, 90, 0.32);
+    box-shadow: var(--shadow-lg);
 }
 
 .statCard p {
-    font-size: 13px;
-    color: #85877e;
-    margin-bottom: 16px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #8a8373;
+    margin-bottom: 14px;
 }
 
 .statCard h3 {
-    font-family: Georgia, serif;
-    font-size: 29px;
-    color: #293b2b;
-    margin-bottom: 9px;
+    font-family: var(--font-display);
+    font-size: 31px;
+    font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 8px;
     overflow-wrap: anywhere;
+    line-height: 1.05;
 }
 
 .statCard span {
     display: block;
-    font-size: 11px;
-    color: #99998f;
-    line-height: 1.5;
+    font-size: 11.5px;
+    color: #969486;
+    line-height: 1.45;
 }
 
 /* ========================================
@@ -103,15 +140,16 @@
 .recentOrders {
     width: 100%;
     min-width: 0;
-    background: #fff;
-    border: 1px solid #eae8df;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 24px 18px;
+    margin-top: 26px;
+    box-shadow: var(--shadow-sm);
 }
 
 .recentOrders .sectionHeader {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 /* Horizontal scrolling for smaller screens */
@@ -130,18 +168,36 @@
 }
 
 .ordersTable th {
-    padding: 14px 12px;
-    background: #f8f7f2;
-    color: #85877e;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 11px 13px;
+    background: var(--surface-3);
+    color: #7d7768;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.ordersTable th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.ordersTable th:last-child {
+    border-radius: 0 8px 8px 0;
 }
 
 .ordersTable td {
-    padding: 17px 12px;
-    border-bottom: 1px solid #eeeDE6;
-    color: #454940;
+    padding: 15px 13px;
+    border-bottom: 1px solid rgba(31, 49, 35, 0.07);
+    color: #354237;
     font-size: 13px;
+}
+
+.ordersTable tbody tr {
+    transition: background 0.18s ease;
+}
+
+.ordersTable tbody tr:hover {
+    background: rgba(241, 228, 198, 0.22);
 }
 
 .ordersTable tbody tr:last-child td {
@@ -152,12 +208,60 @@
    ORDER STATUS BADGES
 ======================================== */
 
+.errorText,
+.successText {
+    padding: 12px 15px;
+    border-radius: 11px;
+    font-size: 13px;
+}
+
+.errorText {
+    background: #fef3f2;
+    color: #b42318;
+    border: 1px solid #fecdca;
+}
+
+.successText {
+    background: #ecfdf3;
+    color: #067647;
+    border: 1px solid #abefc6;
+}
+
+.statusSelect {
+    border: 1px solid var(--line-strong);
+    background: #fffefb;
+    color: var(--forest);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 145px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statusSelect:hover:not(:disabled) {
+    border-color: rgba(199, 162, 90, 0.55);
+}
+
+.statusSelect:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(199, 162, 90, 0.16);
+}
+
+.statusSelect:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .statusCompleted,
 .statusPending,
 .statusPreparing {
     display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
+    padding: 5px 11px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
 }
@@ -188,7 +292,7 @@
     }
 
     .statCard {
-        padding: 20px 16px;
+        padding: 20px 17px;
     }
 }
 
@@ -198,14 +302,14 @@
 
 @media (max-width: 650px) {
     .content {
-        padding-top: 22px;
+        padding-top: 0;
     }
 
     .sectionHeader {
         align-items: flex-start;
         flex-direction: column;
-        gap: 12px;
-        margin-bottom: 20px;
+        gap: 10px;
+        margin-bottom: 18px;
     }
 
     .content h2 {
@@ -217,53 +321,51 @@
     }
 
     .dateLabel {
-        font-size: 11px;
-        padding: 8px 12px;
+        font-size: 10px;
+        padding: 7px 12px;
     }
 
-    /* Two cards per row */
     .statsGrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
     .statCard {
-        padding: 16px 12px;
-        border-radius: 10px;
+        padding: 16px 13px;
+        border-radius: 13px;
     }
 
     .statCard p {
-        font-size: 11px;
-        margin-bottom: 12px;
+        font-size: 9.5px;
+        margin-bottom: 11px;
     }
 
     .statCard h3 {
-        font-size: 22px;
-        margin-bottom: 7px;
+        font-size: 23px;
+        margin-bottom: 6px;
     }
 
     .statCard span {
         font-size: 10px;
     }
 
-    /* Recent orders */
     .recentOrders {
-        padding: 15px;
-        margin-top: 22px;
-        border-radius: 10px;
+        padding: 16px;
+        margin-top: 20px;
+        border-radius: 14px;
     }
 
     .recentOrders .sectionHeader {
-        margin-bottom: 15px;
+        margin-bottom: 14px;
     }
 
     .ordersTable {
-        min-width: 580px;
+        min-width: 560px;
     }
 
     .ordersTable th,
     .ordersTable td {
-        padding: 13px 10px;
+        padding: 12px 10px;
         font-size: 12px;
     }
 
@@ -283,14 +385,14 @@
     }
 
     .statCard {
-        padding: 14px 10px;
+        padding: 14px 11px;
     }
 
     .statCard h3 {
-        font-size: 19px;
+        font-size: 20px;
     }
 
     .recentOrders {
-        padding: 12px;
+        padding: 13px;
     }
 }

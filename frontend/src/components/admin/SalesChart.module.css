@@ -1,42 +1,48 @@
 /* Main chart card */
 .chartCard {
-    background: #fff;
-    border: 1px solid #eae8df;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    margin-top: 26px;
     min-width: 0;
+    box-shadow: var(--shadow-sm);
 }
 
 /* Chart heading */
 .chartHeader {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
 }
 
 .chartHeader h2 {
-    font-family: Georgia, serif;
-    font-size: 20px;
-    color: #293b2b;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forest);
 }
 
 .chartHeader p {
-    color: #85877e;
+    color: var(--muted);
     font-size: 13px;
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
 .chartLabel {
-    background: #e9ede5;
-    color: #405641;
-    padding: 9px 14px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
+    background: linear-gradient(135deg, #f5ead3, #efe0bf);
+    color: #6f5726;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 162, 90, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
     white-space: nowrap;
+    text-transform: uppercase;
 }
 
 /* Chart dimensions */
@@ -51,6 +57,7 @@
     .chartCard {
         padding: 16px;
         margin-top: 20px;
+        border-radius: 14px;
     }
 
     .chartHeader {
@@ -58,7 +65,7 @@
     }
 
     .chartHeader h2 {
-        font-size: 18px;
+        font-size: 19px;
     }
 
     .chartContainer {
